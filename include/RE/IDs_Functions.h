@@ -24,6 +24,7 @@ namespace RE::ID
 {
     inline constexpr REL::Offset WinMain{ 0x313F40 };  // int __stdcall(HINSTANCE, HINSTANCE, char* cmd, int show)
     inline constexpr REL::Offset Mercenaries_UpdateTimer{ 0x317850 };  // void(?)
+    inline constexpr REL::Offset RegisterActionPrompt{ 0x364480 };  // ?
     namespace AdhesionElement
     {
         inline constexpr REL::Offset createProperty{ 0x3F57E0 };  // void(MtPropertyList* list)
@@ -2276,6 +2277,10 @@ namespace RE::ID
         inline constexpr REL::Offset createProperty{ 0x870210 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x426D90 };  // void*(std::uint32_t flags)
         inline constexpr REL::Offset set_PathList{ 0x86FA70 };
+    }
+    namespace cPlAction
+    {
+        inline constexpr REL::Offset GetExAttackSlot{ 0x877D20 };  // std::uint8_t __cdecl(uPlayer* player)
     }
     namespace cPlIntelNpcStage
     {
@@ -4720,6 +4725,8 @@ namespace RE::ID
     {
         inline constexpr REL::Offset createProperty{ 0x3E4F70 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x3E6190 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset GetExAttackRow{ 0x3E6030 };  // std::int32_t __cdecl(std::uint32_t character, std::uint32_t costume)
+        inline constexpr REL::Offset IsTeamUpPair{ 0x3E6820 };  // ?
     }
     namespace sParameter__ATK_EX_PARAM_STRIKE_STRUCT  // sParameter::ATK_EX_PARAM_STRIKE_STRUCT
     {
@@ -4791,6 +4798,7 @@ namespace RE::ID
     {
         inline constexpr REL::Offset createProperty{ 0x3E6AC0 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x3EA890 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset GetPlayer{ 0x3E6220 };  // uPlayer*(std::uint32_t index)
         inline constexpr REL::Offset PlaySpeech{ 0x3E7280 };  // void(uPlayer* speaker, std::uint16_t line, std::int16_t a, std::uint16_t b)
         inline constexpr REL::Offset UseItem{ 0x3E9B70 };  // ?
         inline constexpr REL::Offset UseItemImpl{ 0x3E74C0 };  // ? __thiscall(uPlayer* user, uPlayer* target, std::int32_t slot, bool sharePartner)
@@ -6179,82 +6187,99 @@ namespace RE::ID
         inline constexpr REL::Offset createProperty{ 0x562EF0 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x563EA0 };  // void*(std::uint32_t flags)
         inline constexpr REL::Offset DeletingDtor_59D070{ 0x59D070 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x562B60 };  // std::int32_t()
     }
     namespace uEmIntel0b
     {
         inline constexpr REL::Offset createProperty{ 0x564090 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x567DB0 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x564F20 };  // std::int32_t()
     }
     namespace uEmIntel0c
     {
         inline constexpr REL::Offset createProperty{ 0x568040 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x56C790 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x568D00 };  // std::int32_t()
     }
     namespace uEmIntel10
     {
         inline constexpr REL::Offset createProperty{ 0x56C9A0 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x57E4F0 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x576190 };  // std::int32_t()
     }
     namespace uEmIntel20
     {
         inline constexpr REL::Offset createProperty{ 0x57F510 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x582E10 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x581370 };  // std::int32_t()
     }
     namespace uEmIntel22
     {
         inline constexpr REL::Offset createProperty{ 0x582EA0 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x585D00 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5848A0 };  // std::int32_t()
     }
     namespace uEmIntel30
     {
         inline constexpr REL::Offset createProperty{ 0x585D40 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x58C620 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x586DE0 };  // std::int32_t()
     }
     namespace uEmIntel32
     {
         inline constexpr REL::Offset createProperty{ 0x58C700 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x596BB0 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x594AC0 };  // std::int32_t()
     }
     namespace uEmIntel34
     {
         inline constexpr REL::Offset createProperty{ 0x596C50 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5995A0 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5973B0 };  // std::int32_t()
     }
     namespace uEmIntel40
     {
         inline constexpr REL::Offset createProperty{ 0x59A380 };  // void(MtPropertyList* list)
+        inline constexpr REL::Offset SelectDamageAction{ 0x599810 };  // std::int32_t()
     }
     namespace uEmIntel41
     {
         inline constexpr REL::Offset createProperty{ 0x59D6F0 };  // void(MtPropertyList* list)
+        inline constexpr REL::Offset SelectDamageAction{ 0x59D760 };  // std::int32_t()
     }
     namespace uEmIntel41Arm
     {
         inline constexpr REL::Offset createProperty{ 0x59E8A0 };  // void(MtPropertyList* list)
+        inline constexpr REL::Offset SelectDamageAction{ 0x59D630 };  // std::int32_t()
     }
     namespace uEmIntel42
     {
         inline constexpr REL::Offset createProperty{ 0x5A0C70 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5A25C0 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x59FEE0 };  // std::int32_t()
     }
     namespace uEmIntel42Slime
     {
         inline constexpr REL::Offset createProperty{ 0x5A1930 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5A2590 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5A0570 };  // std::int32_t()
     }
     namespace uEmIntel42Tentacle
     {
         inline constexpr REL::Offset createProperty{ 0x5A1DA0 };  // void(MtPropertyList* list)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5A0C10 };  // std::int32_t()
     }
     namespace uEmIntel43
     {
         inline constexpr REL::Offset createProperty{ 0x5A2610 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5A5120 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5A2990 };  // std::int32_t()
     }
     namespace uEmIntel44
     {
         inline constexpr REL::Offset createProperty{ 0x5A5170 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5AAB20 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5A6730 };  // std::int32_t()
     }
     namespace uEmIntel44_S108
     {
@@ -6270,51 +6295,61 @@ namespace RE::ID
     {
         inline constexpr REL::Offset createProperty{ 0x5AAC90 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5AC9E0 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5AB2F0 };  // std::int32_t()
     }
     namespace uEmIntel4502
     {
         inline constexpr REL::Offset createProperty{ 0x5AB400 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5ACA10 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5AB6A0 };  // std::int32_t()
     }
     namespace uEmIntel46
     {
         inline constexpr REL::Offset createProperty{ 0x5ACB60 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5AF2D0 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5ACF80 };  // std::int32_t()
     }
     namespace uEmIntel52
     {
         inline constexpr REL::Offset createProperty{ 0x5AF480 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5B0370 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5AF670 };  // std::int32_t()
     }
     namespace uEmIntel60
     {
         inline constexpr REL::Offset createProperty{ 0x5B03F0 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5B0AC0 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5B0820 };  // std::int32_t()
     }
     namespace uEmIntel61
     {
         inline constexpr REL::Offset createProperty{ 0x5B12F0 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5B1A70 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5B0BF0 };  // std::int32_t()
     }
     namespace uEmIntel62
     {
         inline constexpr REL::Offset createProperty{ 0x5B1B70 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5B4150 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5B1C00 };  // std::int32_t()
     }
     namespace uEmIntel63
     {
         inline constexpr REL::Offset createProperty{ 0x5B4520 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5B4C80 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5B41F0 };  // std::int32_t()
     }
     namespace uEmIntel65
     {
         inline constexpr REL::Offset createProperty{ 0x5B50D0 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5B7060 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5B4DC0 };  // std::int32_t()
     }
     namespace uEmIntel66
     {
         inline constexpr REL::Offset createProperty{ 0x5B7950 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5B9430 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5B75E0 };  // std::int32_t()
     }
     namespace uEmIntel6c
     {
@@ -6325,71 +6360,85 @@ namespace RE::ID
     {
         inline constexpr REL::Offset createProperty{ 0x5BA3C0 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5BA710 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5B9EF0 };  // std::int32_t()
     }
     namespace uEmIntel6f
     {
         inline constexpr REL::Offset createProperty{ 0x5BAB20 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5BAE90 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5BA7F0 };  // std::int32_t()
     }
     namespace uEmIntel70
     {
         inline constexpr REL::Offset createProperty{ 0x5BB4D0 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5BD230 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5BAFD0 };  // std::int32_t()
     }
     namespace uEmIntel71
     {
         inline constexpr REL::Offset createProperty{ 0x5BD4A0 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5BD7D0 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5BD300 };  // std::int32_t()
     }
     namespace uEmIntel80
     {
         inline constexpr REL::Offset createProperty{ 0x5BD860 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5C6AA0 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5C24B0 };  // std::int32_t()
     }
     namespace uEmIntel82
     {
         inline constexpr REL::Offset createProperty{ 0x5C6B70 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5C92D0 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5C7170 };  // std::int32_t()
     }
     namespace uEmIntel83
     {
         inline constexpr REL::Offset createProperty{ 0x5C9340 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5CD310 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5CA3D0 };  // std::int32_t()
     }
     namespace uEmIntel84
     {
         inline constexpr REL::Offset createProperty{ 0x5CD390 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5D3F10 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5CE530 };  // std::int32_t()
     }
     namespace uEmIntel87
     {
         inline constexpr REL::Offset createProperty{ 0x5D3F80 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5D4370 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5D4120 };  // std::int32_t()
     }
     namespace uEmIntelAnimal
     {
         inline constexpr REL::Offset createProperty{ 0x5D48A0 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5D5D70 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5D4590 };  // std::int32_t()
     }
     namespace uEmIntelc0
     {
         inline constexpr REL::Offset createProperty{ 0x5D5DF0 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5D7390 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5D7220 };  // std::int32_t()
     }
     namespace uEmIntelc2
     {
         inline constexpr REL::Offset createProperty{ 0x5D7410 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5D7DD0 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5D7AE0 };  // std::int32_t()
     }
     namespace uEmIntelc3
     {
         inline constexpr REL::Offset createProperty{ 0x5D7E50 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5D84D0 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5D8210 };  // std::int32_t()
     }
     namespace uEmIntelc5
     {
         inline constexpr REL::Offset createProperty{ 0x5D8540 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x5D8EC0 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset SelectDamageAction{ 0x5D8750 };  // std::int32_t()
     }
     namespace uEmNpc
     {
@@ -8377,6 +8426,30 @@ namespace RE::ID
         inline constexpr REL::Offset PlaySpeech{ 0x77AB60 };  // void(std::uint16_t line, std::int16_t a, std::uint16_t b)
         inline constexpr REL::Offset SetHp{ 0x77C860 };  // void(std::int16_t value)
         inline constexpr REL::Offset Speak{ 0x75B3C0 };  // void(std::uint16_t line, std::int16_t a, std::uint16_t b, bool network)
+        inline constexpr REL::Offset StartExAttack30{ 0x75D9F0 };  // ?
+        inline constexpr REL::Offset StartExAttack31{ 0x75DA80 };  // ?
+        inline constexpr REL::Offset StartExAttack32{ 0x75DBA0 };  // ?
+        inline constexpr REL::Offset StartExAttack33{ 0x75DCC0 };  // ?
+        inline constexpr REL::Offset StartExAttack34{ 0x76CA00 };  // ?
+        inline constexpr REL::Offset StartExAttack35{ 0x76CAC0 };  // ?
+        inline constexpr REL::Offset StartExAttack36{ 0x76CB80 };  // ?
+        inline constexpr REL::Offset StartExAttack37{ 0x75DD50 };  // ?
+        inline constexpr REL::Offset StartExAttack38{ 0x76CC40 };  // ?
+        inline constexpr REL::Offset StartExAttack39{ 0x75DDE0 };  // ?
+        inline constexpr REL::Offset StartExAttack3A{ 0x75DE70 };  // ?
+        inline constexpr REL::Offset StartExAttack3B{ 0x76CD70 };  // ?
+        inline constexpr REL::Offset StartExAttack3D{ 0x75DF00 };  // ?
+        inline constexpr REL::Offset StartExAttack3E{ 0x75DF90 };  // ?
+        inline constexpr REL::Offset StartExAttack3F{ 0x75E020 };  // ?
+        inline constexpr REL::Offset StartExAttack40{ 0x75E0B0 };  // ?
+        inline constexpr REL::Offset StartExAttack41{ 0x75E140 };  // ?
+        inline constexpr REL::Offset StartExAttack42{ 0x75E1D0 };  // ?
+        inline constexpr REL::Offset StartExAttack43{ 0x75E260 };  // ?
+        inline constexpr REL::Offset StartExAttack44{ 0x75E2F0 };  // ?
+        inline constexpr REL::Offset StartExAttack45{ 0x75E380 };  // ?
+        inline constexpr REL::Offset StartExAttack46{ 0x75E410 };  // ?
+        inline constexpr REL::Offset StartExAttackAC{ 0x75DB10 };  // ?
+        inline constexpr REL::Offset StartExAttackAD{ 0x75DC30 };  // ?
         inline constexpr REL::Offset SubHp{ 0x77C950 };  // void(std::int16_t value)
     }
     namespace uPlayer__ADD_OFS_JOINT_INFO  // uPlayer::ADD_OFS_JOINT_INFO

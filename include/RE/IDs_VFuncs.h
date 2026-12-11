@@ -825,7 +825,11 @@ namespace RE::VFUNC
     namespace uEffect2D { using namespace cUnit; }
     namespace uEffectEdit { using namespace cUnit; }
     namespace uEffectEmitter { using namespace cUnit; }
-    namespace uEmIntel { using namespace uIntel; }
+    namespace uEmIntel
+    {
+        using namespace uIntel;
+        inline constexpr std::size_t SelectDamageAction = 35;  // std::int32_t() [code] the damage action the enemy enters, -1 = none (base: or eax,-1); uEmIntel10/20/22 also mark the player whose hit starts a melee combo in uEnemy::ActionFlags (bit 1 << (player + 1))
+    }
     namespace uEnvMap { using namespace cUnit; }
     namespace uFacial { using namespace cUnit; }
     namespace uFade { using namespace cUnit; }

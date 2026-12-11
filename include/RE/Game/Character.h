@@ -194,6 +194,9 @@ namespace RE
         std::int32_t* PlayerStates() { return Get(FIELD::cGameSys::PlayerStates); }        // [code][rt] [4], 2 = in the match
         float& MercenariesTime() { return Get(FIELD::cGameSys::MercenariesTime); }         // [code][rt] copy of the timer, seconds left
         std::uint32_t& MercenariesSlot() { return Get(FIELD::cGameSys::MercenariesSlot); } // [CE][rt] 3
-        std::int32_t& Score() { return Get(FIELD::cGameSys::Score); }                      // [CE] (0 at the start, not seen change)
+        std::int32_t& KillCount() { return Get(FIELD::cGameSys::KillCount); }              // [code] Mercenaries kills
+        float& ComboTimer() { return Get(FIELD::cGameSys::ComboTimer); }                    // [code] player 0 (+0x40 per player)
+        float& ComboBonusTimer() { return Get(FIELD::cGameSys::ComboBonusTimer); }          // [code] player 0 (+0x40 per player)
+        std::int32_t& Score() { return Get(FIELD::cGameSys::Score); }                      // [code] player 0 (+0x40 per player)
     };
 }

@@ -33,3 +33,32 @@ rva	class	name	signature	note
 0x3E7280	sPlayer	PlaySpeech	void(uPlayer* speaker, std::uint16_t line, std::int16_t a, std::uint16_t b)	[code] locks the system, then the speaker's own PlaySpeech
 0x75B3C0	uPlayer	Speak	void(std::uint16_t line, std::int16_t a, std::uint16_t b, bool network)	[code] sPlayer::PlaySpeech + sNetwork::SendSpeech if network; the game calls it with (line, 0, 1, ...); Vocalizer line ids
 0x77AB60	uPlayer	PlaySpeech	void(std::uint16_t line, std::int16_t a, std::uint16_t b)	[code] voice component at +0x2EA8 (FUN_00B77220); partner reaction for some lines
+0x3E6030	sParameter	GetExAttackRow	std::int32_t __cdecl(std::uint32_t character, std::uint32_t costume)	[code] row of the EX_ATTACK table (Offset::Melee::ExAttackTable, 27 slots per row) for a character (DTI id >> 8 & 0xFFFF) and costume (DTI id & 0xFF): table 0x10E9CD0 {character, costume (0xFF any), flags (bit 0 = Reunion only), row}; 0 if none
+0x3E6220	sPlayer	GetPlayer	uPlayer*(std::uint32_t index)	[code] ret 4: Players[index] (+0x24), null when index >= 4
+0x3E6820	sParameter	IsTeamUpPair	?	[code] ret 4 (one uPlayer*); Reunion only (cGameSys mode 5): the players' character/costume against the team-up table 0x10E9DB0 (Mercenaries United docs/RESEARCH.md)
+0x364480		RegisterActionPrompt	?	[code] ret 76 (19 params), this = [0x11B1794]: action-button prompt for one player (player, ?, playerIndex, 0x19, 3, 0x101, prompt id, ...); its callback (cdecl: ?, playerIndex, target, ?) starts the action (uPlayer::StartExAttack*)
+0x877D20	cPlAction	GetExAttackSlot	std::uint8_t __cdecl(uPlayer* player)	[code] slot of the player's current action (MeleeMove +0x10E0) in its EX_ATTACK row: 0x30..0x46 -> 0..22, 0xAC/0xAD -> 23/24; Reunion team-ups (IsTeamUpPair) -> 25/26
+0x75D9F0	uPlayer	StartExAttack30	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x30 (vfunc 55, slot 0x0 of the EX_ATTACK row when < 0x47)
+0x75DA80	uPlayer	StartExAttack31	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x31 (vfunc 55, slot 0x1 of the EX_ATTACK row when < 0x47)
+0x75DB10	uPlayer	StartExAttackAC	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0xAC (vfunc 55, slot 0x7C of the EX_ATTACK row when < 0x47)
+0x75DBA0	uPlayer	StartExAttack32	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x32 (vfunc 55, slot 0x2 of the EX_ATTACK row when < 0x47)
+0x75DC30	uPlayer	StartExAttackAD	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0xAD (vfunc 55, slot 0x7D of the EX_ATTACK row when < 0x47)
+0x75DCC0	uPlayer	StartExAttack33	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x33 (vfunc 55, slot 0x3 of the EX_ATTACK row when < 0x47)
+0x75DD50	uPlayer	StartExAttack37	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x37 (vfunc 55, slot 0x7 of the EX_ATTACK row when < 0x47)
+0x75DDE0	uPlayer	StartExAttack39	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x39 (vfunc 55, slot 0x9 of the EX_ATTACK row when < 0x47)
+0x75DE70	uPlayer	StartExAttack3A	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x3A (vfunc 55, slot 0xA of the EX_ATTACK row when < 0x47)
+0x75DF00	uPlayer	StartExAttack3D	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x3D (vfunc 55, slot 0xD of the EX_ATTACK row when < 0x47)
+0x75DF90	uPlayer	StartExAttack3E	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x3E (vfunc 55, slot 0xE of the EX_ATTACK row when < 0x47)
+0x75E020	uPlayer	StartExAttack3F	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x3F (vfunc 55, slot 0xF of the EX_ATTACK row when < 0x47)
+0x75E0B0	uPlayer	StartExAttack40	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x40 (vfunc 55, slot 0x10 of the EX_ATTACK row when < 0x47)
+0x75E140	uPlayer	StartExAttack41	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x41 (vfunc 55, slot 0x11 of the EX_ATTACK row when < 0x47)
+0x75E1D0	uPlayer	StartExAttack42	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x42 (vfunc 55, slot 0x12 of the EX_ATTACK row when < 0x47)
+0x75E260	uPlayer	StartExAttack43	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x43 (vfunc 55, slot 0x13 of the EX_ATTACK row when < 0x47)
+0x75E2F0	uPlayer	StartExAttack44	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x44 (vfunc 55, slot 0x14 of the EX_ATTACK row when < 0x47)
+0x75E380	uPlayer	StartExAttack45	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x45 (vfunc 55, slot 0x15 of the EX_ATTACK row when < 0x47)
+0x75E410	uPlayer	StartExAttack46	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x46 (vfunc 55, slot 0x16 of the EX_ATTACK row when < 0x47)
+0x76CA00	uPlayer	StartExAttack34	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x34 (vfunc 55, slot 0x4 of the EX_ATTACK row when < 0x47)
+0x76CAC0	uPlayer	StartExAttack35	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x35 (vfunc 55, slot 0x5 of the EX_ATTACK row when < 0x47)
+0x76CB80	uPlayer	StartExAttack36	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x36 (vfunc 55, slot 0x6 of the EX_ATTACK row when < 0x47)
+0x76CC40	uPlayer	StartExAttack38	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x38 (vfunc 55, slot 0x8 of the EX_ATTACK row when < 0x47)
+0x76CD70	uPlayer	StartExAttack3B	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x3B (vfunc 55, slot 0xB of the EX_ATTACK row when < 0x47)

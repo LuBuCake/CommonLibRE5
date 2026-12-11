@@ -12,7 +12,7 @@ uCharacter	MoveSpeed	float	0x3A4	[rt] 1.0 [CE] "Speed"
 uPlayer	Items	cItem	0x21A4	[prop][rt] first of the 24 slots (Inventory::items)
 uPlayer	WeaponMode	std::uint8_t	0x1AF8	[rt][GameX] 0 male / 1 female set
 uPlayer	Handedness	std::uint8_t	0x1AF9	[rt][GameX] 0 right
-uPlayer	MeleeMove	std::uint32_t	0x10E0	[CE] current melee/move id
+uPlayer	MeleeMove	std::uint32_t	0x10E0	[CE] current melee/move id [code] current cPlAction id: 0x30..0x46 and 0xAC/0xAD are EX_ATTACK moves (RE/Game/Melee.h)
 uPlayer	MeleeActive	std::uint32_t	0x10EC	[CE]
 uPlayer	ModelScale	float	0x1E10	[rt] 1.0 [CE] "Size"
 uPlayer	Partner	uPlayer*	0x2A74	[rt] null when solo [GameX]
@@ -28,5 +28,11 @@ cGameSys	LocalPlayerMask	std::uint32_t	0x47C	[rt] bit i = player i is local [Gam
 cGameSys	PlayerStates	std::int32_t[4]	0x620	[code][rt] 2 = in the match
 cGameSys	MercenariesTime	float	0x680	[code][rt] copy of the timer, seconds left
 cGameSys	MercenariesSlot	std::uint32_t	0x600	[CE][rt] 3
-cGameSys	Score	std::int32_t	0x6B4	[CE] (0 at the start, not seen change)
+cGameSys	KillCount	std::int32_t	0x58C	[code] Mercenaries kills (the timer ends the match at 150, Mercenaries_UpdateTimer) [GameX]
+cGameSys	ComboTimer	float	0x6A4	[code] player 0, +0x40 per player; set to [0x10CBB4C] (10 s) on a kill (0x71CD7F) [GameX old 0x6A0]
+cGameSys	ComboBonusTimer	float	0x6AC	[code] player 0, +0x40 per player; set to [0x10CBB50] (0x71812F) [GameX old 0x6A8]
+cGameSys	Score	std::int32_t	0x6B8	[code] player 0, +0x40 per player; +0x6B4 (pending points) is added here at 0x717C29 [CE/GameX old 0x6B4]
 uPlayer	Speaking	std::uint32_t	0x2674	[rt][GameX] 1 while a voice line plays (Vocalizer log, 2026-11-19; Vocalizer skips its keys then)
+uEnemy	ActionFlags	std::uint32_t	0x1BB4	[code] per class, rewritten by the actions; uEm10/uEm20/uEm22: bit (1 << (player + 1)) = that player's hit started the melee combo, so the combo prompt skips them (set by uEmIntel*::SelectDamageAction, cleared by the Dmg* actions that read it)
+uEnemy	PromptOn	std::uint8_t[4]	0x1D8C	[code] per player: the action-button prompt of the current damage action is registered (uEm10/uEm20/uEm22)
+uEnemy	PromptId	std::int32_t[4]	0x1D90	[code] per player: id of that prompt (0xB, 0x49...)

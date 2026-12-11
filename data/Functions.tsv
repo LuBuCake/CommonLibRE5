@@ -7419,7 +7419,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x364280	00764280			function		4	301		
 0x3643C0	007643C0			function		0	56		
 0x364400	00764400			function		0	115		
-0x364480	00764480			function		76	123		
+0x364480	00764480		RegisterActionPrompt	function		76	123	names	?
 0x364500	00764500			function		8	92		
 0x364560	00764560			function		4	150		
 0x364600	00764600			function		8	59		
@@ -9552,7 +9552,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x3E5F90	007E5F90	sParameter	vf006	virtual	6	0	1	auto	
 0x3E5FA0	007E5FA0			function		0	109		
 0x3E6010	007E6010			function		0	24		
-0x3E6030	007E6030			function		0	112		
+0x3E6030	007E6030	sParameter	GetExAttackRow	function		0	112	names	std::int32_t __cdecl(std::uint32_t character, std::uint32_t costume)
 0x3E60A0	007E60A0			function		0	31		
 0x3E60D0	007E60D0			function		4	110		
 0x3E6180	007E6180	sParameter	getDTI	virtual	4	0	6	slot	const MtDTI*()
@@ -9560,7 +9560,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x3E61C0	007E61C0			function		4	33		
 0x3E6200	007E6200	sPlayer	vf001	virtual	1	4	5	auto	
 0x3E6210	007E6210			function			7		
-0x3E6220	007E6220			function		4	26		
+0x3E6220	007E6220	sPlayer	GetPlayer	function		4	26	names	uPlayer*(std::uint32_t index)
 0x3E6240	007E6240			function		4	75		
 0x3E6290	007E6290			function		0	44		
 0x3E62F0	007E62F0			function		4	75		
@@ -9573,7 +9573,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x3E66F0	007E66F0			function		0	97		
 0x3E6760	007E6760			function		0	116		
 0x3E67E0	007E67E0			function		0	63		
-0x3E6820	007E6820			function		4	372		
+0x3E6820	007E6820	sParameter	IsTeamUpPair	function		4	372	names	?
 0x3E69A0	007E69A0			function		4	114		
 0x3E6A30	007E6A30			function		0	30		
 0x3E6A50	007E6A50			function		0	3		
@@ -16819,7 +16819,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x562AB0	00962AB0			function		0	34		
 0x562AE0	00962AE0			function		4	77		
 0x562B30	00962B30			function		4	35		
-0x562B60	00962B60	uEmIntel	vf035	virtual	35	0	4	auto	
+0x562B60	00962B60	uEmIntel	SelectDamageAction	virtual	35	0	4	slot	std::int32_t()
 0x562B70	00962B70	uEmIntel	vf036	virtual	36	0	4	auto	
 0x562B80	00962B80			function		12	350		
 0x562CE0	00962CE0			function		8	39		
@@ -16875,7 +16875,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x564AF0	00964AF0			function		0	676		
 0x564DA0	00964DA0	uEmIntel0b	vf018	virtual	18	4	330	auto	
 0x564EF0	00964EF0	uEmIntel0b	vf022	virtual	22	4	37	auto	
-0x564F20	00964F20	uEmIntel0b	vf035	virtual	35	0	655	auto	
+0x564F20	00964F20	uEmIntel0b	SelectDamageAction	virtual	35	0	655	slot	std::int32_t()
 0x5651C0	009651C0	uEmIntel0b	vf036	virtual	36	0	362	auto	
 0x565340	00965340			function		0	211		
 0x565420	00965420			function		0	237		
@@ -16932,7 +16932,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x568B10	00968B10			function		0	100		
 0x568B80	00968B80	uEmIntel0c	vf026	virtual	26	0	76	auto	
 0x568BD0	00968BD0			function		0	292		
-0x568D00	00968D00	uEmIntel0c	vf035	virtual	35	0	221	auto	
+0x568D00	00968D00	uEmIntel0c	SelectDamageAction	virtual	35	0	221	slot	std::int32_t()
 0x568E00	00968E00	uEmIntel0c	vf036	virtual	36	0	151	auto	
 0x568EA0	00968EA0	uEmIntel0c	vf018	virtual	18	4	306	auto	
 0x569010	00969010			function		0	209		
@@ -17048,7 +17048,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x575940	00975940			function		0	79		
 0x575990	00975990	uEmIntel10	vf026	virtual	26	0	198	auto	
 0x575A60	00975A60	uEmIntel10	vf030	virtual	30	0	1837	auto	
-0x576190	00976190	uEmIntel10	vf035	virtual	35	0	4517	auto	
+0x576190	00976190	uEmIntel10	SelectDamageAction	virtual	35	0	4517	slot	std::int32_t()
 0x577380	00977380			function		0	4648		
 0x578660	00978660			function		4	5165		
 0x579BB0	00979BB0			function		0	512		
@@ -17113,7 +17113,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x580590	00980590			function		0	1028		
 0x5809B0	009809B0	uEmIntel20	vf018	virtual	18	4	2361	auto	
 0x581340	00981340	uEmIntel20	vf022	virtual	22	4	37	auto	
-0x581370	00981370	uEmIntel20	vf035	virtual	35	0	510	auto	
+0x581370	00981370	uEmIntel20	SelectDamageAction	virtual	35	0	510	slot	std::int32_t()
 0x581570	00981570			function		0	852		
 0x5818D0	009818D0			function		0	1372		
 0x581E30	00981E30			function		0	1688		
@@ -17155,7 +17155,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5843F0	009843F0			function		0	1067		
 0x584820	00984820			function		0	51		
 0x584860	00984860			function		0	51		
-0x5848A0	009848A0	uEmIntel22	vf035	virtual	35	0	371	auto	
+0x5848A0	009848A0	uEmIntel22	SelectDamageAction	virtual	35	0	371	slot	std::int32_t()
 0x584A20	00984A20			function		0	480		
 0x584C00	00984C00			function		0	672		
 0x584EA0	00984EA0			function		0	1228		
@@ -17204,7 +17204,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x586BF0	00986BF0			function			33		
 0x586C20	00986C20	uEmIntel30	vf018	virtual	18	4	316	auto	
 0x586DA0	00986DA0	uEmIntel30	vf027	virtual	27	0	57	auto	
-0x586DE0	00986DE0	uEmIntel30	vf035	virtual	35	0	464	auto	
+0x586DE0	00986DE0	uEmIntel30	SelectDamageAction	virtual	35	0	464	slot	std::int32_t()
 0x586FD0	00986FD0	uEmIntel30	vf036	virtual	36	0	274	auto	
 0x5870F0	009870F0	uEmIntel30	vf039	virtual	39	8	127	auto	
 0x587170	00987170			function		0	3887		
@@ -17311,7 +17311,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x594700	00994700	uEmIntel32	vf018	virtual	18	4	495	auto	
 0x594950	00994950	uEmIntel32	vf026	virtual	26	0	281	auto	
 0x594A70	00994A70	uEmIntel32	vf030	virtual	30	0	77	auto	
-0x594AC0	00994AC0	uEmIntel32	vf035	virtual	35	0	1262	auto	
+0x594AC0	00994AC0	uEmIntel32	SelectDamageAction	virtual	35	0	1262	slot	std::int32_t()
 0x594FB0	00994FB0			function		0	397		
 0x595140	00995140			function		0	975		
 0x595510	00995510			function		0	107		
@@ -17349,7 +17349,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x597290	00997290	uEmIntel34	vf038	virtual	38	0	1	auto	
 0x5972A0	009972A0			function		0	245		
 0x5973A0	009973A0	uEmIntel34	vf032	virtual	32	12	3	auto	
-0x5973B0	009973B0	uEmIntel34	vf035	virtual	35	0	7	auto	
+0x5973B0	009973B0	uEmIntel34	SelectDamageAction	virtual	35	0	7	slot	std::int32_t()
 0x5973C0	009973C0	uEmIntel34	vf036	virtual	36	0	65	auto	
 0x597410	00997410			function		4	297		
 0x597540	00997540	uEmIntel34	vf024	virtual	24	8	91	auto	
@@ -17376,7 +17376,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5995A0	009995A0	uEmIntel34	DeletingDtor	virtual	0	4	41	slot	void*(std::uint32_t flags)
 0x5995E0	009995E0			function		0	364		
 0x599790	00999790	uEmIntel	vf030	virtual	30	0	116	auto	
-0x599810	00999810	uEmIntel40	vf035	virtual	35	0	413	auto	
+0x599810	00999810	uEmIntel40	SelectDamageAction	virtual	35	0	413	slot	std::int32_t()
 0x5999D0	009999D0	uEmIntel40	vf036	virtual	36	0	83	auto	
 0x599A30	00999A30	uEmIntel	vf038	virtual	38	0	1	auto	
 0x599A40	00999A40			function		4	141		
@@ -17424,10 +17424,10 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x59D530	0099D530			function		0	29		
 0x59D590	0099D590	uEmIntel41Arm	vf030	virtual	30	0	129	auto	
 0x59D620	0099D620	uEmIntel41Arm	vf038	virtual	38	0	1	auto	
-0x59D630	0099D630	uEmIntel41Arm	vf035	virtual	35	0	36	auto	
+0x59D630	0099D630	uEmIntel41Arm	SelectDamageAction	virtual	35	0	36	slot	std::int32_t()
 0x59D6B0	0099D6B0			function		0	54		
 0x59D6F0	0099D6F0	uEmIntel41	createProperty	virtual	3	4	103	slot	void(MtPropertyList* list)
-0x59D760	0099D760	uEmIntel41	vf035	virtual	35	0	1029	auto	
+0x59D760	0099D760	uEmIntel41	SelectDamageAction	virtual	35	0	1029	slot	std::int32_t()
 0x59DBD0	0099DBD0	uEmIntel41	vf039	virtual	39	8	524	auto	
 0x59DDE0	0099DDE0	uEmIntel41	vf044	virtual	44	0	912	auto	
 0x59E170	0099E170			function		0	262		
@@ -17458,14 +17458,14 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x59FE40	0099FE40	uEmIntel42	vf030	virtual	30	0	106	auto	
 0x59FEB0	0099FEB0	uEmIntel42	vf036	virtual	36	0	3	auto	
 0x59FEC0	0099FEC0	uEmIntel42	vf025	virtual	25	0	25	auto	
-0x59FEE0	0099FEE0	uEmIntel42	vf035	virtual	35	0	836	auto	
+0x59FEE0	0099FEE0	uEmIntel42	SelectDamageAction	virtual	35	0	836	slot	std::int32_t()
 0x5A0230	009A0230			function		0	203		
 0x5A0310	009A0310			function		0	30		
 0x5A0330	009A0330			function		0	39		
 0x5A0360	009A0360	uEmIntel42	vf039	virtual	39	8	116	auto	
 0x5A03F0	009A03F0			function		0	112		
 0x5A04A0	009A04A0	uEmIntel42Slime	vf030	virtual	30	0	106	auto	
-0x5A0570	009A0570	uEmIntel42Slime	vf035	virtual	35	0	50	auto	
+0x5A0570	009A0570	uEmIntel42Slime	SelectDamageAction	virtual	35	0	50	slot	std::int32_t()
 0x5A05B0	009A05B0			function		0	256		
 0x5A06B0	009A06B0			function		0	128		
 0x5A0730	009A0730			function		0	132		
@@ -17477,7 +17477,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5A0A30	009A0A30			function		0	30		
 0x5A0A50	009A0A50			function		0	191		
 0x5A0B70	009A0B70			function		0	152		
-0x5A0C10	009A0C10	uEmIntel42Tentacle	vf035	virtual	35	0	43	auto	
+0x5A0C10	009A0C10	uEmIntel42Tentacle	SelectDamageAction	virtual	35	0	43	slot	std::int32_t()
 0x5A0C70	009A0C70	uEmIntel42	createProperty	virtual	3	4	305	slot	void(MtPropertyList* list)
 0x5A0DB0	009A0DB0	uEmIntel42	vf026	virtual	26	0	44	auto	
 0x5A0DE0	009A0DE0	uEmIntel42	vf027	virtual	27	0	64	auto	
@@ -17519,7 +17519,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5A2890	009A2890			function		0	162		
 0x5A2940	009A2940			function		0	30		
 0x5A2980	009A2980	uEmIntel43	vf038	virtual	38	0	1	auto	
-0x5A2990	009A2990	uEmIntel43	vf035	virtual	35	0	442	auto	
+0x5A2990	009A2990	uEmIntel43	SelectDamageAction	virtual	35	0	442	slot	std::int32_t()
 0x5A2B50	009A2B50	uEmIntel43	vf036	virtual	36	0	6	auto	
 0x5A2B60	009A2B60			function		0	130		
 0x5A2BF0	009A2BF0			function		0	136		
@@ -17599,7 +17599,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5A6460	009A6460			function		4	120		
 0x5A64E0	009A64E0			function		0	524		
 0x5A66F0	009A66F0	uEmIntel44	vf027	virtual	27	0	57	auto	
-0x5A6730	009A6730	uEmIntel44	vf035	virtual	35	0	1172	auto	
+0x5A6730	009A6730	uEmIntel44	SelectDamageAction	virtual	35	0	1172	slot	std::int32_t()
 0x5A6BF0	009A6BF0	uEmIntel44	vf036	virtual	36	0	71	auto	
 0x5A6C40	009A6C40	uEmIntel44	vf034	virtual	34	0	108	auto	
 0x5A6CB0	009A6CB0			function		0	487		
@@ -17673,7 +17673,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5AB270	009AB270			function		0	73		
 0x5AB2C0	009AB2C0	uEmIntel45	vf038	virtual	38	0	1	auto	
 0x5AB2E0	009AB2E0	uEmIntel45	vf032	virtual	32	12	3	auto	
-0x5AB2F0	009AB2F0	uEmIntel45	vf035	virtual	35	0	96	auto	
+0x5AB2F0	009AB2F0	uEmIntel45	SelectDamageAction	virtual	35	0	96	slot	std::int32_t()
 0x5AB350	009AB350	uEmIntel45	vf036	virtual	36	0	4	auto	
 0x5AB360	009AB360			function		0	82		
 0x5AB3D0	009AB3D0			function		0	18		
@@ -17689,7 +17689,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5AB610	009AB610	uEmIntel4502	vf038	virtual	38	0	1	auto	
 0x5AB620	009AB620	uEmIntel4502	vf018	virtual	18	4	94	auto	
 0x5AB690	009AB690	uEmIntel4502	vf032	virtual	32	12	3	auto	
-0x5AB6A0	009AB6A0	uEmIntel4502	vf035	virtual	35	0	54	auto	
+0x5AB6A0	009AB6A0	uEmIntel4502	SelectDamageAction	virtual	35	0	54	slot	std::int32_t()
 0x5AB6E0	009AB6E0	uEmIntel4502	vf036	virtual	36	0	6	auto	
 0x5AB720	009AB720			function		0	100		
 0x5AB790	009AB790	uEmIntel45	vf026	virtual	26	0	47	auto	
@@ -17736,7 +17736,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5ACE80	009ACE80			function		0	30		
 0x5ACEA0	009ACEA0	uEmIntel46	vf038	virtual	38	0	1	auto	
 0x5ACEC0	009ACEC0	uEmIntel46	vf039	virtual	39	8	137	auto	
-0x5ACF80	009ACF80	uEmIntel46	vf035	virtual	35	0	178	auto	
+0x5ACF80	009ACF80	uEmIntel46	SelectDamageAction	virtual	35	0	178	slot	std::int32_t()
 0x5AD040	009AD040	uEmIntel46	vf036	virtual	36	0	71	auto	
 0x5AD090	009AD090			function		8	100		
 0x5AD100	009AD100			function		0	56		
@@ -17772,7 +17772,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5AF4D0	009AF4D0	uEmIntel52	vf014	virtual	14		45	auto	
 0x5AF620	009AF620	uEmIntel52	vf038	virtual	38	0	1	auto	
 0x5AF660	009AF660	uEmIntel52	vf033	virtual	33	0	1	auto	
-0x5AF670	009AF670	uEmIntel52	vf035	virtual	35	0	18	auto	
+0x5AF670	009AF670	uEmIntel52	SelectDamageAction	virtual	35	0	18	slot	std::int32_t()
 0x5AF690	009AF690	uEmIntel52	vf036	virtual	36	0	6	auto	
 0x5AF6D0	009AF6D0			function		0	94		
 0x5AF730	009AF730	uEmIntel52	vf027	virtual	27	0	57	auto	
@@ -17802,7 +17802,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5B06C0	009B06C0			function		0	65		
 0x5B0710	009B0710	uEmIntel60	vf038	virtual	38	0	1	auto	
 0x5B0730	009B0730	uEmIntel60	vf039	virtual	39	8	202	auto	
-0x5B0820	009B0820	uEmIntel60	vf035	virtual	35	0	35	auto	
+0x5B0820	009B0820	uEmIntel60	SelectDamageAction	virtual	35	0	35	slot	std::int32_t()
 0x5B0850	009B0850	uEmIntel60	vf036	virtual	36	0	6	auto	
 0x5B08B0	009B08B0			function		0	116		
 0x5B0930	009B0930	uEmIntel60	vf026	virtual	26	0	63	auto	
@@ -17814,7 +17814,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5B0B00	009B0B00			function		0	121		
 0x5B0B90	009B0B90	uEmIntel61	vf001	virtual	1	4	5	auto	
 0x5B0BA0	009B0BA0	uEmIntel61	vf005	virtual	5	0	8	auto	
-0x5B0BF0	009B0BF0	uEmIntel61	vf035	virtual	35	0	4	auto	
+0x5B0BF0	009B0BF0	uEmIntel61	SelectDamageAction	virtual	35	0	4	slot	std::int32_t()
 0x5B0C00	009B0C00	uEmIntel61	vf036	virtual	36	0	45	auto	
 0x5B0C30	009B0C30	uEmIntel61	vf019	virtual	19	4	5	auto	
 0x5B0C40	009B0C40			function		0	298		
@@ -17845,7 +17845,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5B1B90	009B1B90	uEmIntel62	vf005	virtual	5	0	79	auto	
 0x5B1BE0	009B1BE0	uEmIntel62	vf006	virtual	6	0	5	auto	
 0x5B1BF0	009B1BF0	uEmIntel62	vf038	virtual	38	0	1	auto	
-0x5B1C00	009B1C00	uEmIntel62	vf035	virtual	35	0	4	auto	
+0x5B1C00	009B1C00	uEmIntel62	SelectDamageAction	virtual	35	0	4	slot	std::int32_t()
 0x5B1C10	009B1C10	uEmIntel62	vf036	virtual	36	0	69	auto	
 0x5B1C60	009B1C60			function		0	51		
 0x5B1CB0	009B1CB0			function		0	69		
@@ -17877,7 +17877,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5B41C0	009B41C0	uEmIntel63	vf001	virtual	1	4	5	auto	
 0x5B41D0	009B41D0	uEmIntel63	vf032	virtual	32	12	3	auto	
 0x5B41E0	009B41E0	uEmIntel63	vf039	virtual	39	8	3	auto	
-0x5B41F0	009B41F0	uEmIntel63	vf035	virtual	35	0	4	auto	
+0x5B41F0	009B41F0	uEmIntel63	SelectDamageAction	virtual	35	0	4	slot	std::int32_t()
 0x5B4200	009B4200	uEmIntel63	vf036	virtual	36	0	31	auto	
 0x5B4220	009B4220			function		0	69		
 0x5B42A0	009B42A0			function		0	212		
@@ -17904,7 +17904,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5B4D30	009B4D30	uEmIntel65	vf001	virtual	1	4	5	auto	
 0x5B4D40	009B4D40	uEmIntel65	vf005	virtual	5	0	8	auto	
 0x5B4D50	009B4D50			function		0	69		
-0x5B4DC0	009B4DC0	uEmIntel65	vf035	virtual	35	0	4	auto	
+0x5B4DC0	009B4DC0	uEmIntel65	SelectDamageAction	virtual	35	0	4	slot	std::int32_t()
 0x5B4DD0	009B4DD0	uEmIntel65	vf036	virtual	36	0	31	auto	
 0x5B4E10	009B4E10			function		0	51		
 0x5B4E50	009B4E50			function		0	51		
@@ -17945,7 +17945,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5B7410	009B7410			function		0	319		
 0x5B75C0	009B75C0	uEmIntel66	vf038	virtual	38	0	1	auto	
 0x5B75D0	009B75D0	uEmIntel66	vf039	virtual	39	8	3	auto	
-0x5B75E0	009B75E0	uEmIntel66	vf035	virtual	35	0	136	auto	
+0x5B75E0	009B75E0	uEmIntel66	SelectDamageAction	virtual	35	0	136	slot	std::int32_t()
 0x5B7680	009B7680	uEmIntel66	vf036	virtual	36	0	94	auto	
 0x5B7700	009B7700			function		0	117		
 0x5B7780	009B7780			function		4	106		
@@ -17992,7 +17992,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5B9E50	009B9E50			function		0	43		
 0x5B9E90	009B9E90	uEmIntel6d	vf001	virtual	1	4	5	auto	
 0x5B9EA0	009B9EA0	uEmIntel6d	vf005	virtual	5	0	8	auto	
-0x5B9EF0	009B9EF0	uEmIntel6d	vf035	virtual	35	0	4	auto	
+0x5B9EF0	009B9EF0	uEmIntel6d	SelectDamageAction	virtual	35	0	4	slot	std::int32_t()
 0x5B9F00	009B9F00	uEmIntel6d	vf036	virtual	36	0	45	auto	
 0x5B9F50	009B9F50			function		0	240		
 0x5BA0F0	009BA0F0			function		0	637		
@@ -18011,7 +18011,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5BA750	009BA750			function		0	40		
 0x5BA790	009BA790	uEmIntel6f	vf001	virtual	1	4	5	auto	
 0x5BA7A0	009BA7A0	uEmIntel6f	vf005	virtual	5	0	8	auto	
-0x5BA7F0	009BA7F0	uEmIntel6f	vf035	virtual	35	0	4	auto	
+0x5BA7F0	009BA7F0	uEmIntel6f	SelectDamageAction	virtual	35	0	4	slot	std::int32_t()
 0x5BA800	009BA800	uEmIntel6f	vf036	virtual	36	0	45	auto	
 0x5BA830	009BA830	uEmIntel6f	vf019	virtual	19	4	5	auto	
 0x5BA850	009BA850			function		0	325		
@@ -18030,7 +18030,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5BAF40	009BAF40	uEmIntel70	vf001	virtual	1	4	5	auto	
 0x5BAF50	009BAF50	uEmIntel70	vf005	virtual	5	0	8	auto	
 0x5BAF60	009BAF60			function		0	69		
-0x5BAFD0	009BAFD0	uEmIntel70	vf035	virtual	35	0	4	auto	
+0x5BAFD0	009BAFD0	uEmIntel70	SelectDamageAction	virtual	35	0	4	slot	std::int32_t()
 0x5BAFE0	009BAFE0	uEmIntel70	vf036	virtual	36	0	31	auto	
 0x5BB000	009BB000			function		0	103		
 0x5BB070	009BB070			function		0	51		
@@ -18058,7 +18058,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5BD270	009BD270			function		0	32		
 0x5BD2A0	009BD2A0	uEmIntel71	vf001	virtual	1	4	5	auto	
 0x5BD2B0	009BD2B0	uEmIntel71	vf005	virtual	5	0	8	auto	
-0x5BD300	009BD300	uEmIntel71	vf035	virtual	35	0	4	auto	
+0x5BD300	009BD300	uEmIntel71	SelectDamageAction	virtual	35	0	4	slot	std::int32_t()
 0x5BD310	009BD310	uEmIntel71	vf036	virtual	36	0	6	auto	
 0x5BD320	009BD320			function		0	51		
 0x5BD380	009BD380			function		0	141		
@@ -18152,7 +18152,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5C1F80	009C1F80			function		0	187		
 0x5C2060	009C2060			function		0	305		
 0x5C21B0	009C21B0			function		0	759		
-0x5C24B0	009C24B0	uEmIntel80	vf035	virtual	35	0	2726	auto	
+0x5C24B0	009C24B0	uEmIntel80	SelectDamageAction	virtual	35	0	2726	slot	std::int32_t()
 0x5C3040	009C3040	uEmIntel80	vf018	virtual	18	4	308	auto	
 0x5C3200	009C3200			function		0	188		
 0x5C32C0	009C32C0			function		4	1941		
@@ -18194,7 +18194,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5C7130	009C7130	uEmIntel82	vf038	virtual	38	0	1	auto	
 0x5C7150	009C7150	uEmIntel82	vf032	virtual	32	12	3	auto	
 0x5C7160	009C7160	uEmIntel82	vf039	virtual	39	8	3	auto	
-0x5C7170	009C7170	uEmIntel82	vf035	virtual	35	0	214	auto	
+0x5C7170	009C7170	uEmIntel82	SelectDamageAction	virtual	35	0	214	slot	std::int32_t()
 0x5C7250	009C7250	uEmIntel82	vf036	virtual	36	0	6	auto	
 0x5C7260	009C7260			function		4	34		
 0x5C72B0	009C72B0			function		0	231		
@@ -18253,7 +18253,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5CA290	009CA290			function		8	107		
 0x5CA350	009CA350			function			49		
 0x5CA390	009CA390	uEmIntel83	vf027	virtual	27	0	57	auto	
-0x5CA3D0	009CA3D0	uEmIntel83	vf035	virtual	35	0	326	auto	
+0x5CA3D0	009CA3D0	uEmIntel83	SelectDamageAction	virtual	35	0	326	slot	std::int32_t()
 0x5CA520	009CA520	uEmIntel83	vf036	virtual	36	0	111	auto	
 0x5CA590	009CA590			function		8	84		
 0x5CA5F0	009CA5F0			function		8	116		
@@ -18330,7 +18330,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5CE3F0	009CE3F0			function		8	77		
 0x5CE480	009CE480	uEmIntel84	vf005	virtual	5	0	103	auto	
 0x5CE4F0	009CE4F0	uEmIntel84	vf027	virtual	27	0	63	auto	
-0x5CE530	009CE530	uEmIntel84	vf035	virtual	35	0	618	auto	
+0x5CE530	009CE530	uEmIntel84	SelectDamageAction	virtual	35	0	618	slot	std::int32_t()
 0x5CE7A0	009CE7A0	uEmIntel84	vf036	virtual	36	0	111	auto	
 0x5CE810	009CE810			function		0	4359		
 0x5CF920	009CF920			function		8	84		
@@ -18388,7 +18388,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5D40A0	009D40A0			function		0	33		
 0x5D40F0	009D40F0	uEmIntel87	vf038	virtual	38	0	1	auto	
 0x5D4110	009D4110	uEmIntel87	vf033	virtual	33	0	1	auto	
-0x5D4120	009D4120	uEmIntel87	vf035	virtual	35	0	18	auto	
+0x5D4120	009D4120	uEmIntel87	SelectDamageAction	virtual	35	0	18	slot	std::int32_t()
 0x5D4140	009D4140	uEmIntel87	vf036	virtual	36	0	6	auto	
 0x5D4180	009D4180			function		0	96		
 0x5D41E0	009D41E0	uEmIntel87	vf026	virtual	26	0	63	auto	
@@ -18405,7 +18405,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5D44D0	009D44D0	uEmIntelAnimal	vf040	virtual	40	0	69	auto	
 0x5D4520	009D4520	uEmIntelAnimal	vf041	virtual	41	0	17	auto	
 0x5D4540	009D4540	uEmIntelAnimal	vf030	virtual	30	0	80	auto	
-0x5D4590	009D4590	uEmIntelAnimal	vf035	virtual	35	0	4	auto	
+0x5D4590	009D4590	uEmIntelAnimal	SelectDamageAction	virtual	35	0	4	slot	std::int32_t()
 0x5D45A0	009D45A0	uEmIntelAnimal	vf036	virtual	36	0	4	auto	
 0x5D45B0	009D45B0	uEmIntelAnimal	vf042	virtual	42	0	76	auto	
 0x5D4600	009D4600	uEmIntelAnimal	vf045	virtual	45	0	38	auto	
@@ -18445,7 +18445,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5D6AD0	009D6AD0			function		0	301		
 0x5D6C00	009D6C00			function		4	560		
 0x5D6E40	009D6E40			function		0	937		
-0x5D7220	009D7220	uEmIntelc0	vf035	virtual	35	0	243	auto	
+0x5D7220	009D7220	uEmIntelc0	SelectDamageAction	virtual	35	0	243	slot	std::int32_t()
 0x5D7330	009D7330	uEmIntelc0	vf037	virtual	37	0	78	auto	
 0x5D7380	009D7380	uEmIntelc0	getDTI	virtual	4	0	6	slot	const MtDTI*()
 0x5D7390	009D7390	uEmIntelc0	DeletingDtor	virtual	0	4	41	slot	void*(std::uint32_t flags)
@@ -18472,7 +18472,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5D7940	009D7940	uEmIntelc2	vf026	virtual	26	0	63	auto	
 0x5D7980	009D7980	uEmIntelc2	vf027	virtual	27	0	57	auto	
 0x5D79D0	009D79D0			function		0	215		
-0x5D7AE0	009D7AE0	uEmIntelc2	vf035	virtual	35	0	172	auto	
+0x5D7AE0	009D7AE0	uEmIntelc2	SelectDamageAction	virtual	35	0	172	slot	std::int32_t()
 0x5D7B90	009D7B90			function		0	103		
 0x5D7C30	009D7C30			function		0	163		
 0x5D7CE0	009D7CE0			function		0	85		
@@ -18495,7 +18495,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5D8160	009D8160			function		0	98		
 0x5D81E0	009D81E0	uEmIntelc3	vf038	virtual	38	0	1	auto	
 0x5D8200	009D8200	uEmIntelc3	vf039	virtual	39	8	3	auto	
-0x5D8210	009D8210	uEmIntelc3	vf035	virtual	35	0	57	auto	
+0x5D8210	009D8210	uEmIntelc3	SelectDamageAction	virtual	35	0	57	slot	std::int32_t()
 0x5D8250	009D8250	uEmIntelc3	vf036	virtual	36	0	4	auto	
 0x5D82B0	009D82B0			function		0	122		
 0x5D8330	009D8330	uEmIntelc3	vf026	virtual	26	0	63	auto	
@@ -18517,7 +18517,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x5D86C0	009D86C0			function		0	30		
 0x5D8700	009D8700	uEmIntelc5	vf038	virtual	38	0	1	auto	
 0x5D8720	009D8720	uEmIntelc5	vf039	virtual	39	8	40	auto	
-0x5D8750	009D8750	uEmIntelc5	vf035	virtual	35	0	4	auto	
+0x5D8750	009D8750	uEmIntelc5	SelectDamageAction	virtual	35	0	4	slot	std::int32_t()
 0x5D8760	009D8760			function		4	644		
 0x5D8A20	009D8A20			function		0	102		
 0x5D8A90	009D8A90	uEmIntelc5	vf026	virtual	26	0	45	auto	
@@ -26364,25 +26364,25 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x75D8F0	00B5D8F0			function		0	43		
 0x75D980	00B5D980			function		0	43		
 0x75D9C0	00B5D9C0			function		0	43		
-0x75D9F0	00B5D9F0			function		0	133		
-0x75DA80	00B5DA80			function		0	133		
-0x75DB10	00B5DB10			function		0	136		
-0x75DBA0	00B5DBA0			function		0	133		
-0x75DC30	00B5DC30			function		0	136		
-0x75DCC0	00B5DCC0			function		0	133		
-0x75DD50	00B5DD50			function		0	133		
-0x75DDE0	00B5DDE0			function		0	133		
-0x75DE70	00B5DE70			function		0	133		
-0x75DF00	00B5DF00			function		0	133		
-0x75DF90	00B5DF90			function		0	133		
-0x75E020	00B5E020			function		0	133		
-0x75E0B0	00B5E0B0			function		0	133		
-0x75E140	00B5E140			function		0	133		
-0x75E1D0	00B5E1D0			function		0	133		
-0x75E260	00B5E260			function		0	133		
-0x75E2F0	00B5E2F0			function		0	133		
-0x75E380	00B5E380			function		0	133		
-0x75E410	00B5E410			function		0	133		
+0x75D9F0	00B5D9F0	uPlayer	StartExAttack30	function		0	133	names	?
+0x75DA80	00B5DA80	uPlayer	StartExAttack31	function		0	133	names	?
+0x75DB10	00B5DB10	uPlayer	StartExAttackAC	function		0	136	names	?
+0x75DBA0	00B5DBA0	uPlayer	StartExAttack32	function		0	133	names	?
+0x75DC30	00B5DC30	uPlayer	StartExAttackAD	function		0	136	names	?
+0x75DCC0	00B5DCC0	uPlayer	StartExAttack33	function		0	133	names	?
+0x75DD50	00B5DD50	uPlayer	StartExAttack37	function		0	133	names	?
+0x75DDE0	00B5DDE0	uPlayer	StartExAttack39	function		0	133	names	?
+0x75DE70	00B5DE70	uPlayer	StartExAttack3A	function		0	133	names	?
+0x75DF00	00B5DF00	uPlayer	StartExAttack3D	function		0	133	names	?
+0x75DF90	00B5DF90	uPlayer	StartExAttack3E	function		0	133	names	?
+0x75E020	00B5E020	uPlayer	StartExAttack3F	function		0	133	names	?
+0x75E0B0	00B5E0B0	uPlayer	StartExAttack40	function		0	133	names	?
+0x75E140	00B5E140	uPlayer	StartExAttack41	function		0	133	names	?
+0x75E1D0	00B5E1D0	uPlayer	StartExAttack42	function		0	133	names	?
+0x75E260	00B5E260	uPlayer	StartExAttack43	function		0	133	names	?
+0x75E2F0	00B5E2F0	uPlayer	StartExAttack44	function		0	133	names	?
+0x75E380	00B5E380	uPlayer	StartExAttack45	function		0	133	names	?
+0x75E410	00B5E410	uPlayer	StartExAttack46	function		0	133	names	?
 0x75E4A0	00B5E4A0			function		0	43		
 0x75E4D0	00B5E4D0			function		0	43		
 0x75E500	00B5E500			function		0	43		
@@ -26555,11 +26555,11 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x76C7C0	00B6C7C0			function		0	207		
 0x76C890	00B6C890			function		0	190		
 0x76C950	00B6C950			function		0	169		
-0x76CA00	00B6CA00			function		0	186		
-0x76CAC0	00B6CAC0			function		0	186		
-0x76CB80	00B6CB80			function		0	186		
-0x76CC40	00B6CC40			function		0	266		
-0x76CD70	00B6CD70			function		0	207		
+0x76CA00	00B6CA00	uPlayer	StartExAttack34	function		0	186	names	?
+0x76CAC0	00B6CAC0	uPlayer	StartExAttack35	function		0	186	names	?
+0x76CB80	00B6CB80	uPlayer	StartExAttack36	function		0	186	names	?
+0x76CC40	00B6CC40	uPlayer	StartExAttack38	function		0	266	names	?
+0x76CD70	00B6CD70	uPlayer	StartExAttack3B	function		0	207	names	?
 0x76CE40	00B6CE40			function		0	176		
 0x76CEF0	00B6CEF0			function		0	1052		
 0x76D3A0	00B6D3A0			function		0	677		
@@ -31024,7 +31024,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x877AD0	00C77AD0			function		0	213		
 0x877BB0	00C77BB0			function		0	233		
 0x877CA0	00C77CA0			function		0	126		
-0x877D20	00C77D20			function		0	392		
+0x877D20	00C77D20	cPlAction	GetExAttackSlot	function		0	392	names	std::uint8_t __cdecl(uPlayer* player)
 0x877F10	00C77F10	cEmAction_pl_act_attack_throw	vf008	virtual	8	0	65	auto	
 0x877F60	00C77F60			function		0	85		
 0x877FC0	00C77FC0			function		0	244		

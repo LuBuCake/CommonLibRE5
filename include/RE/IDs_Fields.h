@@ -314,12 +314,15 @@ namespace RE::FIELD
     namespace cGameSys
     {
         using namespace MtObject;
+        inline constexpr FieldID<float> ComboBonusTimer{ 0x6AC };  // [code] player 0, +0x40 per player; set to [0x10CBB50] (0x71812F) [GameX old 0x6A8]
+        inline constexpr FieldID<float> ComboTimer{ 0x6A4 };  // [code] player 0, +0x40 per player; set to [0x10CBB4C] (10 s) on a kill (0x71CD7F) [GameX old 0x6A0]
         inline constexpr FieldID<std::int32_t> GameMode{ 0x58 };  // [code][rt] 5 = Mercenaries Reunion (2/5 = Mercenaries)
+        inline constexpr FieldID<std::int32_t> KillCount{ 0x58C };  // [code] Mercenaries kills (the timer ends the match at 150, Mercenaries_UpdateTimer) [GameX]
         inline constexpr FieldID<std::uint32_t> LocalPlayerMask{ 0x47C };  // [rt] bit i = player i is local [GameX]
         inline constexpr FieldID<std::uint32_t> MercenariesSlot{ 0x600 };  // [CE][rt] 3
         inline constexpr FieldID<float> MercenariesTime{ 0x680 };  // [code][rt] copy of the timer, seconds left
         inline constexpr FieldID<std::int32_t[4]> PlayerStates{ 0x620 };  // [code][rt] 2 = in the match
-        inline constexpr FieldID<std::int32_t> Score{ 0x6B4 };  // [CE] (0 at the start, not seen change)
+        inline constexpr FieldID<std::int32_t> Score{ 0x6B8 };  // [code] player 0, +0x40 per player; +0x6B4 (pending points) is added here at 0x717C29 [CE/GameX old 0x6B4]
     }
     namespace cGoalPos
     {
@@ -7319,7 +7322,13 @@ namespace RE::FIELD
     }
     namespace uItem { using namespace uPawn; }
     namespace uObjModel { using namespace uPawn; }
-    namespace uEnemy { using namespace uCharacter; }
+    namespace uEnemy
+    {
+        using namespace uCharacter;
+        inline constexpr FieldID<std::uint32_t> ActionFlags{ 0x1BB4 };  // [code] per class, rewritten by the actions; uEm10/uEm20/uEm22: bit (1 << (player + 1)) = that player's hit started the melee combo, so the combo prompt skips them (set by uEmIntel*::SelectDamageAction, cleared by the Dmg* actions that read it)
+        inline constexpr FieldID<std::int32_t[4]> PromptId{ 0x1D90 };  // [code] per player: id of that prompt (0xB, 0x49...)
+        inline constexpr FieldID<std::uint8_t[4]> PromptOn{ 0x1D8C };  // [code] per player: the action-button prompt of the current damage action is registered (uEm10/uEm20/uEm22)
+    }
     namespace uIt0201
     {
         using namespace uItem;
@@ -8000,7 +8009,7 @@ namespace RE::FIELD
         inline constexpr FieldID<std::uint32_t> HpChangeFlags{ 0x2D8C };  // [code] SubHp: |1 lost, |2 gained
         inline constexpr FieldID<::RE::cItem> Items{ 0x21A4 };  // [prop][rt] first of the 24 slots (Inventory::items)
         inline constexpr FieldID<std::uint32_t> MeleeActive{ 0x10EC };  // [CE]
-        inline constexpr FieldID<std::uint32_t> MeleeMove{ 0x10E0 };  // [CE] current melee/move id
+        inline constexpr FieldID<std::uint32_t> MeleeMove{ 0x10E0 };  // [CE] current melee/move id [code] current cPlAction id: 0x30..0x46 and 0xAC/0xAD are EX_ATTACK moves (RE/Game/Melee.h)
         inline constexpr FieldID<::RE::uCharacter*> MeleeTarget{ 0x2DA4 };  // [CE]
         inline constexpr FieldID<float> ModelScale{ 0x1E10 };  // [rt] 1.0 [CE] "Size"
         inline constexpr FieldID<::RE::MtVector3> MovePos{ 0x2AD0 };  // [rt] [CE] "moving coordinate"

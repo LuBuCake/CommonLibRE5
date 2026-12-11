@@ -16,3 +16,4 @@ uPawn	68	AddHp	void(std::int16_t value)	[code][rt]
 uPawn	69	SubHp	void(std::int16_t value)	[code][rt] uPlayer: damage feedback, flags at +0x2D8C
 uEnemy	129	CanTakeDamage	bool(std::uint8_t part, std::int32_t damage)	[code] called by uEnemy::ApplyDamage
 uEnemy	131	CalcDamage	std::int32_t(HitInfo* hit)	[code][rt] called by uEnemy::OnHit
+uEmIntel	35	SelectDamageAction	std::int32_t()	[code] the damage action the enemy enters, -1 = none (base: or eax,-1); uEmIntel10/20/22 also mark the player whose hit starts a melee combo in uEnemy::ActionFlags (bit 1 << (player + 1))

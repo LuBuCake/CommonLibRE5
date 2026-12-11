@@ -51,6 +51,17 @@ namespace RE::Offset
         inline constexpr REL::Offset FatalOpenError = ID::MtFile::FatalOpenError;
     }
 
+    namespace Melee
+    {
+        // sParameter::EX_ATTACK_STRUCT[] (0xA0 bytes, 27 per row = one character/costume), built by the static
+        // initializer 0xEAA490 (ctor 0x7EBD00); read by cPlAction_pl_act_attack_ex at base + (row * 27 + slot) * 0xA0.
+        inline constexpr REL::Offset ExAttackTable{ 0xCFE430 };
+        // {character, costume (0xFF any), flags (bit 0 = Reunion only), row} x 16 bytes, read by sParameter::GetExAttackRow.
+        inline constexpr REL::Offset ExAttackRows{ 0xCE9CD0 };
+        // Reunion team-ups {character A, costume A, character B, costume B}, ends with 0xFFFF (sParameter::IsTeamUpPair).
+        inline constexpr REL::Offset TeamUpPairs{ 0xCE9DB0 };
+    }
+
     namespace Entry
     {
         inline constexpr REL::Offset WinMain = ID::WinMain; // WinMain: app init ("RESIDENT EVIL 5", "MTFramework", &sBioMain::DTI) + main loop
