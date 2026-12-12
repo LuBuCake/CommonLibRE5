@@ -62,6 +62,14 @@ namespace RE::Offset
         inline constexpr REL::Offset TeamUpPairs{ 0xCE9DB0 };
     }
 
+    namespace ColorFilter
+    {
+        // sLightLinker* (lighting + screen filters; DTI sLightLinker), read as [0x11B2384] by its own code.
+        inline constexpr REL::Offset LightLinker{ 0xDB2384 };
+        // The identity tone curve (16 floats) the screen filters copy into uColorCorrectFilter::mToneCurveR/G/B.
+        inline constexpr REL::Offset IdentityToneCurve{ 0xDAFA70 };
+    }
+
     namespace Entry
     {
         inline constexpr REL::Offset WinMain = ID::WinMain; // WinMain: app init ("RESIDENT EVIL 5", "MTFramework", &sBioMain::DTI) + main loop

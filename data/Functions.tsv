@@ -1569,12 +1569,12 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x7BB00	0047BB00	uColorCorrectFilter::Corrector	vf006	function		0	100	ghidra	
 0x7BB70	0047BB70			function		0	75		
 0x7BBC0	0047BBC0	uColorCorrectFilter::Corrector	createProperty	virtual	3	4	296	slot	void(MtPropertyList* list)
-0x7BCF0	0047BCF0			function		4	26511		
+0x7BCF0	0047BCF0	uColorCorrectFilter::Corrector	GetMatrix	function		4	26511	names	float*(float* out)
 0x82510	00482510			function		0	587		
 0x82760	00482760	uColorCorrectFilter	DeletingDtor	virtual	0	4	35	slot	void*(std::uint32_t flags)
 0x82790	00482790			function		0	119		
 0x82810	00482810	uColorCorrectFilter	Move	virtual	6	0	2067	slot	void()
-0x83030	00483030	uColorCorrectFilter	vf009	virtual	9	4	3173	auto	
+0x83030	00483030	uColorCorrectFilter	Draw	virtual	9	4	3173	slot	void(void* context)
 0x83CA0	00483CA0	uColorCorrectFilter	createProperty	virtual	3	4	719	slot	void(MtPropertyList* list)
 0x83F70	00483F70	uColorCorrectFilter	set_ToneCurveRGB	property		4	58	property	
 0x83FB0	00483FB0	uColorCorrectFilter	get_ToneCurveRGB	property		4	26	property	
@@ -9099,7 +9099,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x3C2A70	007C2A70			function		0	364		
 0x3C2C10	007C2C10	sLightLinker::ColorCorrect	vf001	virtual	1	4	5	auto	
 0x3C2C30	007C2C30			function		4	846		
-0x3C2F80	007C2F80			function		4	1138		
+0x3C2F80	007C2F80	sLightLinker	ApplyColorCorrect	function		4	1138	names	void(void* filter)
 0x3C3410	007C3410			function		12	3300		
 0x3C4110	007C4110			function		0	121		
 0x3C4190	007C4190			function		0	55		
@@ -9207,7 +9207,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x3C9010	007C9010			function		4	179		
 0x3C90F0	007C90F0	sLightLinker::Shadow	createProperty	virtual	3	4	1409	slot	void(MtPropertyList* list)
 0x3C96A0	007C96A0	sLightLinker::ViewFilter	createProperty	virtual	3	4	1487	slot	void(MtPropertyList* list)
-0x3C9C70	007C9C70			function		0	677		
+0x3C9C70	007C9C70	sLightLinker	ApplyViewFilter	function		0	677	names	void(std::uint32_t viewport, void* viewFilter)
 0x3C9FA0	007C9FA0			function		0	90		
 0x3CA000	007CA000	sLightLinker::LightLink	set_mprSdl	property		4	344	property	
 0x3CA160	007CA160			function		0	162		

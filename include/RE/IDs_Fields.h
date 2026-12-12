@@ -4191,6 +4191,7 @@ namespace RE::FIELD
     namespace sLightLinker
     {
         using namespace cSystem;
+        inline constexpr FieldID<void*[2]> ColorCorrectFilters{ 0x74 };  // [code] per viewport: the uColorCorrectFilter that draws the stage's color grading (sLightLinker::ApplyColorCorrect fills it)
         inline constexpr FieldID<bool> mEnableAHEff{ 0xA48 };
         inline constexpr FieldID<bool> mEnableCubeMap{ 0x2A };
         inline constexpr FieldID<bool> mEnableEffect{ 0x2B };
@@ -4201,6 +4202,8 @@ namespace RE::FIELD
         inline constexpr FieldID<::RE::MtVector4[2]> mMajiniPupilColor{ 0xD0 };
         inline constexpr FieldID<bool> mModePS3{ 0x2D };
         inline constexpr FieldID<void> mViewFilter{ 0x100 };  // MtPropType 1[2]
+        inline constexpr FieldID<std::int32_t> OmakeFilterMode{ 0xEE0 };  // [code] screen filter of Bonus Features (MT property mOmakeFilterMode, read and written through accessors in the dump): 0 normal, 1 corrector 10 + TV noise, 2 corrector 11 + TV noise, 3 TV noise only, 5 = the option saved in the profile (cSystemInfo::Filter)
+        inline constexpr FieldID<void*[2]> TVNoiseFilters{ 0x7C };  // [code] per viewport: the uTVNoiseFilter (flag 0x800 at +0x4 = on, set by the screen filters 1..3)
     }
     namespace sLightLinker__rLightLinker  // sLightLinker::rLightLinker
     {
@@ -5821,6 +5824,8 @@ namespace RE::FIELD
     namespace uColorCorrectFilter
     {
         using namespace uFilter;
+        inline constexpr FieldID<float[16]> ColorMatrix{ 0x330 };  // [code] rebuilt by Move every frame: product of the enabled mCorrector[] matrices; row-vector convention (rows 0..2 = R, G, B in, row 3 = offset); identity = no grading
+        inline constexpr FieldID<bool> ForceToneCurve{ 0x20 };  // [code] draws the tone curve pass even when the curves are identity (set by the screen filters 1/2)
         inline constexpr FieldID<void> mCorrector{ 0x30 };  // MtPropType 1[16]
         inline constexpr FieldID<float> mDeltaTime{ 0x10 };
         inline constexpr FieldID<::RE::MtVector3> mGamma{ 0x430 };

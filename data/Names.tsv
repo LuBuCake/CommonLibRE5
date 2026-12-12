@@ -62,3 +62,6 @@ rva	class	name	signature	note
 0x76CB80	uPlayer	StartExAttack36	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x36 (vfunc 55, slot 0x6 of the EX_ATTACK row when < 0x47)
 0x76CC40	uPlayer	StartExAttack38	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x38 (vfunc 55, slot 0x8 of the EX_ATTACK row when < 0x47)
 0x76CD70	uPlayer	StartExAttack3B	?	[code] action-button callback (cdecl: ?, playerIndex, target, ?): MeleeTarget = target, then action 0x3B (vfunc 55, slot 0xB of the EX_ATTACK row when < 0x47)
+0x3C2F80	sLightLinker	ApplyColorCorrect	void(void* filter)	[code] thiscall, this = ViewFilter::mColorCorrect: copies mCorrector0..3/10/11, the tone curves and mGamma into the uColorCorrectFilter; screen filters 1/2 give corrector 11 mType 0x16 and reset the curves to identity (ApplyViewFilter then enables corrector 10 or 11)
+0x3C9C70	sLightLinker	ApplyViewFilter	void(std::uint32_t viewport, void* viewFilter)	[code] cdecl: per viewport, copies the stage's ViewFilter into the tone map / image plane / color correct / TV noise filters, then applies the screen filter (OmakeFilterMode)
+0x7BCF0	uColorCorrectFilter::Corrector	GetMatrix	float*(float* out)	[code] thiscall: the corrector's 4x4 color matrix by mType (1 hue rotation, 2 contrast, ... 0x16)

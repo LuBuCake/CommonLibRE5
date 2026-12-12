@@ -9,7 +9,7 @@ Supports Resident Evil 5 (Steam, Gold Edition, version 1.2.0), x86.
 
 * **Hooks and addresses**: game addresses, memory writes, call and vtable hooks that keep other mods' hooks working, pattern scans.
 * **Engine types**: the MT Framework's classes and runtime type info, object properties by name, the game's systems and units.
-* **Game types**: characters (health, inventory, partner), damage, melee moves and the co-op melee combo, game and save state, items and weapons, input and key codes.
+* **Game types**: characters (health, inventory, partner), damage, melee moves and the co-op melee combo, color grading and screen filters, game and save state, items and weapons, input and key codes.
 * **Every function of the game**, by class and name: `RE::ID::<class>::<function>` (address) and `RE::VFUNC::<class>::<function>` (vtable slot), listed in `data/Functions.tsv`.
 * **Fields and properties of the game's classes**: `RE::FIELD::<class>::<field>` and `RE::PROP::<class>::<property>`.
 * **MTFE API**: plugin startup, log, loader messages, main-thread tasks, per-frame callbacks and a settings page in the game's **Extras > Special Settings > MODS** (toggles, lists, numbers, hotkeys, buttons).

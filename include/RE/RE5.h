@@ -32,6 +32,7 @@
 
 #include "RE/Game/Character.h"
 #include "RE/Game/Damage.h"
+#include "RE/Game/ColorFilter.h"
 #include "RE/Game/Melee.h"
 #include "RE/Game/GameInfo.h"
 #include "RE/Game/Items.h"

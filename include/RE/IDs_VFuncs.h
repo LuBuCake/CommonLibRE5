@@ -1859,7 +1859,11 @@ namespace RE::VFUNC
     namespace uCapsuleShadowLight { using namespace uShadowLight; }
     namespace uCascadeLSM { using namespace uShadow; }
     namespace uChain { using namespace uJointAnimator; }
-    namespace uColorCorrectFilter { using namespace uFilter; }
+    namespace uColorCorrectFilter
+    {
+        using namespace uFilter;
+        inline constexpr std::size_t Draw = 9;  // void(void* context) [code] queues the color matrix / tone curve / gamma passes ("ColorCorrectFilter", "ColorTable"); skipped when all are identity
+    }
     namespace uColorFogFilter { using namespace uFilter; }
     namespace uColorSpaceFilter { using namespace uFilter; }
     namespace uContrastFilter { using namespace uFilter; }

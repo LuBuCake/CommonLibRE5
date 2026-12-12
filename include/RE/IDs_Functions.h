@@ -4498,6 +4498,8 @@ namespace RE::ID
     }
     namespace sLightLinker
     {
+        inline constexpr REL::Offset ApplyColorCorrect{ 0x3C2F80 };  // void(void* filter)
+        inline constexpr REL::Offset ApplyViewFilter{ 0x3C9C70 };  // void(std::uint32_t viewport, void* viewFilter)
         inline constexpr REL::Offset createProperty{ 0x3D2060 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x3D34A0 };  // void*(std::uint32_t flags)
         inline constexpr REL::Offset get_mAnimLightFrame{ 0x3C8090 };
@@ -5396,6 +5398,7 @@ namespace RE::ID
     {
         inline constexpr REL::Offset createProperty{ 0x83CA0 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x82760 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset Draw{ 0x83030 };  // void(void* context)
         inline constexpr REL::Offset get_ToneCurveRGB{ 0x83FB0 };
         inline constexpr REL::Offset Move{ 0x82810 };  // void()
         inline constexpr REL::Offset set_ToneCurveRGB{ 0x83F70 };
@@ -5403,6 +5406,7 @@ namespace RE::ID
     namespace uColorCorrectFilter__Corrector  // uColorCorrectFilter::Corrector
     {
         inline constexpr REL::Offset createProperty{ 0x7BBC0 };  // void(MtPropertyList* list)
+        inline constexpr REL::Offset GetMatrix{ 0x7BCF0 };  // float*(float* out)
     }
     namespace uColorFogFilter
     {
