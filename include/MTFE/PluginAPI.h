@@ -29,7 +29,7 @@ extern "C"
 #define MTFE_VERSION_MINOR(v) (((v) >> 16) & 0xFF)
 #define MTFE_VERSION_PATCH(v) (((v) >> 4) & 0xFFF)
 
-#define MTFE_VERSION MTFE_MAKE_VERSION(1, 0, 0)
+#define MTFE_VERSION MTFE_MAKE_VERSION(1, 1, 0)
 
 // Game runtimes are identified by the PE TimeDateStamp of re5dx9.exe.
 #define MTFE_RUNTIME_RE5_STEAM_2023 0x63E9CE00u // Steam, Gold Edition, Enigma-protected update (build Jan 23 2023)

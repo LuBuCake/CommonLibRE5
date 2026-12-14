@@ -36,9 +36,13 @@ set_languages("c++23")
 add_rules("mode.debug", "mode.releasedbg")
 
 target("MyPlugin")
-    add_rules("commonlibre5.plugin", { name = "MyPlugin", author = "Me" })
+    add_rules("commonlibre5.plugin", { name = "MyPlugin", author = "Me", title = "My Plugin", description = "What it does" })
     add_files("src/**.cpp")
 ```
+
+The rule also gives the DLL its file details (Properties > Details): `title` is the product name (default: `name`),
+`description` the file description, `copyright` defaults to "Copyright (C) <year> <author>", and the version comes
+from `version` or `set_version`.
 
 ```cpp
 #include <MTFE/MTFE.h>

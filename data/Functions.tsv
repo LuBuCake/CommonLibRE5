@@ -19079,7 +19079,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x6019D0	00A019D0			function		4	80		
 0x601A20	00A01A20			function		4	1682		
 0x6020C0	00A020C0			function		4	37		
-0x602120	00A02120			function		4	609		
+0x602120	00A02120	uIdItemBox00	BuildShopList	function		4	609	names	void(void* panel)
 0x602390	00A02390			function		4	102		
 0x602400	00A02400			function		4	236		
 0x602500	00A02500			function		4	471		
@@ -19123,8 +19123,8 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x604D40	00A04D40			function		8	328		
 0x604F10	00A04F10			function		4	164		
 0x604FC0	00A04FC0			function		0	130		
-0x605050	00A05050			function		4	99		
-0x6050C0	00A050C0			function		4	755		
+0x605050	00A05050	uIdItemBox00	ClearShopNew	function		4	99	names	void(void* panel)
+0x6050C0	00A050C0	uIdItemBox00	ShopListInput	function		4	755	names	void(void* panel)
 0x6053C0	00A053C0			function		4	317		
 0x605500	00A05500			function		4	701		
 0x6057F0	00A057F0			function		4	485		
@@ -19143,7 +19143,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x607980	00A07980			function		0	34		
 0x6079E0	00A079E0			function		0	35		
 0x607A10	00A07A10			function		8	887		
-0x607D90	00A07D90			function		4	236		
+0x607D90	00A07D90	uIdItemBox00	BuildItemMenu	function		4	236	names	void(void* panel)
 0x607E80	00A07E80			function		4	341		
 0x607FE0	00A07FE0			function		8	1002		
 0x608460	00A08460			function		4	747		
@@ -19151,7 +19151,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x6089C0	00A089C0			function		0	58		
 0x608A00	00A08A00			function		4	266		
 0x608B20	00A08B20			function		4	815		
-0x608EE0	00A08EE0			function		4	317		
+0x608EE0	00A08EE0	uIdItemBox00	BuyShopItem	function		4	317	names	void(void* panel)
 0x609020	00A09020			function		4	476		
 0x609200	00A09200			function		4	451		
 0x6093D0	00A093D0			function		4	682		
@@ -19169,14 +19169,14 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x60AEA0	00A0AEA0	uIdItemBox00	Init	virtual	5	0	133	slot	void()
 0x60AF30	00A0AF30			function		4	625		
 0x60B1F0	00A0B1F0			function		4	1259		
-0x60B6E0	00A0B6E0			function		4	1285		
+0x60B6E0	00A0B6E0	uIdItemBox00	ItemMenuState	function		4	1285	names	void(void* panel)
 0x60BC10	00A0BC10			function		4	690		
 0x60BED0	00A0BED0			function		4	1264		
 0x60C3D0	00A0C3D0			function		4	1090		
-0x60C830	00A0C830			function		4	1270		
+0x60C830	00A0C830	uIdItemBox00	ShopBuyState	function		4	1270	names	void(void* panel)
 0x60CD80	00A0CD80			function		4	24		
 0x60CDA0	00A0CDA0			function		4	784		
-0x60D100	00A0D100			function		4	1227		
+0x60D100	00A0D100	uIdItemBox00	CustomizeState	function		4	1227	names	void(void* panel)
 0x60D620	00A0D620			function		4	431		
 0x60D7E0	00A0D7E0			function		4	1649		
 0x60DE60	00A0DE60			function		4	1070		
@@ -19184,18 +19184,18 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x60E470	00A0E470			function		4	412		
 0x60E610	00A0E610			function		4	1620		
 0x60ECC0	00A0ECC0			function		4	515		
-0x60EF00	00A0EF00			function		4	429		
+0x60EF00	00A0EF00	uIdItemBox00	UpdatePanel	function		4	429	names	void(void* panel)
 0x60F0F0	00A0F0F0			function		0	359		
 0x60F260	00A0F260	uIdItemBox00	Move	virtual	6	0	784	slot	void()
 0x60F5D0	00A0F5D0	uIdItemBox00	getDTI	virtual	4	0	6	slot	const MtDTI*()
-0x60F5E0	00A0F5E0			function		4	80		
-0x60F630	00A0F630			function		4	80		
-0x60F680	00A0F680			function		4	80		
+0x60F5E0	00A0F5E0	sInfoMan	SetShopBuyItem	function		4	80	names	void(std::uint32_t bit)
+0x60F630	00A0F630	sInfoMan	SetShopBuyNew	function		4	80	names	void(std::uint32_t bit)
+0x60F680	00A0F680	sInfoMan	ClearShopBuyNew	function		4	80	names	void(std::uint32_t bit)
 0x60F6D0	00A0F6D0			function		4	80		
 0x60F720	00A0F720			function		4	80		
 0x60F770	00A0F770			function		4	80		
 0x60F7C0	00A0F7C0			function		4	80		
-0x60F810	00A0F810			function		4	80		
+0x60F810	00A0F810	sInfoMan	PayMoney	function		4	80	names	void(std::uint32_t amount)
 0x60F860	00A0F860	uIdItemBox00	DeletingDtor	virtual	0	4	35	slot	void*(std::uint32_t flags)
 0x60F8A0	00A0F8A0			function		0	45		
 0x60F8D0	00A0F8D0			function		0	48		
@@ -19629,15 +19629,15 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x6352C0	00A352C0			function		12	193		
 0x635410	00A35410			function		16	158		
 0x6354B0	00A354B0			function		32	429		
-0x635660	00A35660			function		0	16		
-0x635670	00A35670			function		0	60		
-0x6356B0	00A356B0			function		0	81		
+0x635660	00A35660	Shop	GetBuyItem	function		0	16	names	std::uint16_t __cdecl(std::uint32_t index)
+0x635670	00A35670	Shop	GetCategory	function		0	60	names	std::uint8_t __cdecl(std::uint32_t itemId)
+0x6356B0	00A356B0	Shop	GetPrice	function		0	81	names	std::int32_t __cdecl(std::uint32_t itemId)
 0x6357B0	00A357B0	uIdShop00	Init	virtual	5	0	29	slot	void()
 0x6357D0	00A357D0			function		4	316		
 0x635910	00A35910			function		20	95		
-0x635970	00A35970			function		4	345		
+0x635970	00A35970	Shop	CalcUpgradeInfo	function		4	345	names	std::int32_t __stdcall(void* entry)
 0x635AD0	00A35AD0			function		8	197		
-0x635BA0	00A35BA0			function		0	106		
+0x635BA0	00A35BA0	Shop	UnlockItem	function		0	106	names	void __cdecl(std::uint32_t itemId)
 0x635C10	00A35C10			function		0	62		
 0x635C50	00A35C50			function		0	772		
 0x635F70	00A35F70			function		0	103		
@@ -19648,8 +19648,8 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x636390	00A36390			function		0	630		
 0x636610	00A36610			function		4	42		
 0x636640	00A36640			function		0	204		
-0x636760	00A36760			function		0	112		
-0x6367D0	00A367D0			function		0	265		
+0x636760	00A36760	Shop	UnlockPickedWeapon	function		0	112	names	void __cdecl(std::uint32_t itemId)
+0x6367D0	00A367D0	Shop	CheckUnlocks	function		0	265	names	bool __cdecl()
 0x6368E0	00A368E0			function		0	385		
 0x636A80	00A36A80	uIdShop00	Move	virtual	6	0	1137	slot	void()
 0x636F40	00A36F40	uIdShop	getDTI	virtual	4	0	6	slot	const MtDTI*()
@@ -32549,9 +32549,9 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x8EE1D0	00CEE1D0			function		8	34		
 0x8EE200	00CEE200			function		4	38		
 0x8EE230	00CEE230			function		4	38		
-0x8EE260	00CEE260			function		4	38		
-0x8EE290	00CEE290			function		4	38		
-0x8EE2C0	00CEE2C0			function		4	40		
+0x8EE260	00CEE260	cSystemInfo	SetShopBuyItem	function		4	38	names	void(std::uint32_t bit)
+0x8EE290	00CEE290	cSystemInfo	SetShopBuyNew	function		4	38	names	void(std::uint32_t bit)
+0x8EE2C0	00CEE2C0	cSystemInfo	ClearShopBuyNew	function		4	40	names	void(std::uint32_t bit)
 0x8EE2F0	00CEE2F0			function		4	38		
 0x8EE320	00CEE320			function		4	38		
 0x8EE350	00CEE350			function		4	40		
@@ -32571,7 +32571,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x8EE7B0	00CEE7B0			function		0	62		
 0x8EE850	00CEE850			function		4	96		
 0x8EE8B0	00CEE8B0			function		4	70		
-0x8EE900	00CEE900			function		0	118		
+0x8EE900	00CEE900	cSystemInfo	GetClearDifficulty	function		0	118	names	std::int32_t()
 0x8EE980	00CEE980			function		4	69		
 0x8EE9D0	00CEE9D0			function		0	55		
 0x8EEA10	00CEEA10			function		4	119		
@@ -32611,7 +32611,7 @@ rva	va	class	name	kind	slot	purge	size	origin	signature
 0x8F05F0	00CF05F0			function		8	130		
 0x8F0680	00CF0680			function		4	116		
 0x8F0700	00CF0700			function		8	160		
-0x8F07A0	00CF07A0			function		4	175		
+0x8F07A0	00CF07A0	cSystemInfo	AddPurchase	function		4	175	names	std::int32_t(std::uint32_t itemId)
 0x8F0850	00CF0850			function		4	86		
 0x8F08B0	00CF08B0			function		0	413		
 0x8F0A50	00CF0A50			function		0	124		

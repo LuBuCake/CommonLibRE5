@@ -36,4 +36,5 @@
 #include "RE/Game/Melee.h"
 #include "RE/Game/GameInfo.h"
 #include "RE/Game/Items.h"
+#include "RE/Game/Shop.h"
 #include "RE/Game/Input.h"

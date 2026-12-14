@@ -2732,7 +2732,12 @@ namespace RE::ID
     }
     namespace cSystemInfo
     {
+        inline constexpr REL::Offset AddPurchase{ 0x8F07A0 };  // std::int32_t(std::uint32_t itemId)
+        inline constexpr REL::Offset ClearShopBuyNew{ 0x8EE2C0 };  // void(std::uint32_t bit)
         inline constexpr REL::Offset createProperty{ 0x8EF640 };  // void(MtPropertyList* list)
+        inline constexpr REL::Offset GetClearDifficulty{ 0x8EE900 };  // std::int32_t()
+        inline constexpr REL::Offset SetShopBuyItem{ 0x8EE260 };  // void(std::uint32_t bit)
+        inline constexpr REL::Offset SetShopBuyNew{ 0x8EE290 };  // void(std::uint32_t bit)
     }
     namespace cTrans
     {
@@ -4438,6 +4443,16 @@ namespace RE::ID
     {
         inline constexpr REL::Offset DeletingDtor{ 0x908280 };  // void*(std::uint32_t flags)
     }
+    namespace Shop
+    {
+        inline constexpr REL::Offset CalcUpgradeInfo{ 0x635970 };  // std::int32_t __stdcall(void* entry)
+        inline constexpr REL::Offset CheckUnlocks{ 0x6367D0 };  // bool __cdecl()
+        inline constexpr REL::Offset GetBuyItem{ 0x635660 };  // std::uint16_t __cdecl(std::uint32_t index)
+        inline constexpr REL::Offset GetCategory{ 0x635670 };  // std::uint8_t __cdecl(std::uint32_t itemId)
+        inline constexpr REL::Offset GetPrice{ 0x6356B0 };  // std::int32_t __cdecl(std::uint32_t itemId)
+        inline constexpr REL::Offset UnlockItem{ 0x635BA0 };  // void __cdecl(std::uint32_t itemId)
+        inline constexpr REL::Offset UnlockPickedWeapon{ 0x636760 };  // void __cdecl(std::uint32_t itemId)
+    }
     namespace sId
     {
         inline constexpr REL::Offset createProperty{ 0x3B50D0 };  // void(MtPropertyList* list)
@@ -4461,8 +4476,12 @@ namespace RE::ID
     }
     namespace sInfoMan
     {
+        inline constexpr REL::Offset ClearShopBuyNew{ 0x60F680 };  // void(std::uint32_t bit)
         inline constexpr REL::Offset createProperty{ 0x3B8070 };  // void(MtPropertyList* list)
         inline constexpr REL::Offset DeletingDtor{ 0x3BBA90 };  // void*(std::uint32_t flags)
+        inline constexpr REL::Offset PayMoney{ 0x60F810 };  // void(std::uint32_t amount)
+        inline constexpr REL::Offset SetShopBuyItem{ 0x60F5E0 };  // void(std::uint32_t bit)
+        inline constexpr REL::Offset SetShopBuyNew{ 0x60F630 };  // void(std::uint32_t bit)
     }
     namespace sItem
     {
@@ -6642,9 +6661,18 @@ namespace RE::ID
     }
     namespace uIdItemBox00
     {
+        inline constexpr REL::Offset BuildItemMenu{ 0x607D90 };  // void(void* panel)
+        inline constexpr REL::Offset BuildShopList{ 0x602120 };  // void(void* panel)
+        inline constexpr REL::Offset BuyShopItem{ 0x608EE0 };  // void(void* panel)
+        inline constexpr REL::Offset ClearShopNew{ 0x605050 };  // void(void* panel)
+        inline constexpr REL::Offset CustomizeState{ 0x60D100 };  // void(void* panel)
         inline constexpr REL::Offset DeletingDtor{ 0x60F860 };  // void*(std::uint32_t flags)
         inline constexpr REL::Offset Init{ 0x60AEA0 };  // void()
+        inline constexpr REL::Offset ItemMenuState{ 0x60B6E0 };  // void(void* panel)
         inline constexpr REL::Offset Move{ 0x60F260 };  // void()
+        inline constexpr REL::Offset ShopBuyState{ 0x60C830 };  // void(void* panel)
+        inline constexpr REL::Offset ShopListInput{ 0x6050C0 };  // void(void* panel)
+        inline constexpr REL::Offset UpdatePanel{ 0x60EF00 };  // void(void* panel)
     }
     namespace uIdItemGet00
     {

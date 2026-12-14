@@ -65,3 +65,28 @@ rva	class	name	signature	note
 0x3C2F80	sLightLinker	ApplyColorCorrect	void(void* filter)	[code] thiscall, this = ViewFilter::mColorCorrect: copies mCorrector0..3/10/11, the tone curves and mGamma into the uColorCorrectFilter; screen filters 1/2 give corrector 11 mType 0x16 and reset the curves to identity (ApplyViewFilter then enables corrector 10 or 11)
 0x3C9C70	sLightLinker	ApplyViewFilter	void(std::uint32_t viewport, void* viewFilter)	[code] cdecl: per viewport, copies the stage's ViewFilter into the tone map / image plane / color correct / TV noise filters, then applies the screen filter (OmakeFilterMode)
 0x7BCF0	uColorCorrectFilter::Corrector	GetMatrix	float*(float* out)	[code] thiscall: the corrector's 4x4 color matrix by mType (1 hue rotation, 2 contrast, ... 0x16)
+0x602120	uIdItemBox00	BuildShopList	void(void* panel)	[code] ret 4: Buy list of one player panel (+0x88, 33 entries of 0x48 max, count +0x7C) from the bits 0..32 of cSystemInfo::mShopBuyItem; NEW = mShopBuyNew
+0x6050C0	uIdItemBox00	ShopListInput	void(void* panel)	[code] ret 4: cursor/scroll of the Buy list (5 rows visible, scroll +0x80, cursor +0x84)
+0x605050	uIdItemBox00	ClearShopNew	void(void* panel)	[code] ret 4: clears mShopBuyNew of the highlighted Buy entry
+0x608EE0	uIdItemBox00	BuyShopItem	void(void* panel)	[code] ret 4: adds the highlighted entry to the item box (cSystemInfo::AddPurchase) and pays its price (scaled down for a partial GL rounds / proximity bomb pack)
+0x60C830	uIdItemBox00	ShopBuyState	void(void* panel)	[code] ret 4: panel state 7 (Buy list)
+0x60B6E0	uIdItemBox00	ItemMenuState	void(void* panel)	[code] ret 4: panel state 2, the item context menu (0 use, 1 move, 2 combine, 3 give, 5 sell, 6 customize)
+0x607D90	uIdItemBox00	BuildItemMenu	void(void* panel)	[code] ret 4: options of the item context menu; customize (6) only when the entry has upgrade stats (+8)
+0x60D100	uIdItemBox00	CustomizeState	void(void* panel)	[code] ret 4: panel state 10 (weapon upgrade)
+0x60EF00	uIdItemBox00	UpdatePanel	void(void* panel)	[code] ret 4: per player panel state machine (+0 state)
+0x635660	Shop	GetBuyItem	std::uint16_t __cdecl(std::uint32_t index)	[code] item id of the Buy table entry (0x112C4E8, 12 bytes)
+0x635670	Shop	GetCategory	std::uint8_t __cdecl(std::uint32_t itemId)	[code] Buy list icon (index into 0x1129308) from the price table; 8 when the id is not there
+0x6356B0	Shop	GetPrice	std::int32_t __cdecl(std::uint32_t itemId)	[code] price from the 100-entry table at 0x112C4E8 (Buy table + sell prices); the GL variants count as 0x125; 0 when absent
+0x635970	Shop	CalcUpgradeInfo	std::int32_t __stdcall(void* entry)	[code] fills the upgrade stats of a 0x48 item entry (+8 mask...) from the 18-weapon upgrade table 0x11318C0; returns the money spent on upgrades
+0x635BA0	Shop	UnlockItem	void __cdecl(std::uint32_t itemId)	[code] sets mShopBuyItem + mShopBuyNew of the Buy table entry with that id
+0x636760	Shop	UnlockPickedWeapon	void __cdecl(std::uint32_t itemId)	[code] called on a pickup in a stage: unlocks the weapon (GL also unlocks its rounds)
+0x6367D0	Shop	CheckUnlocks	bool __cdecl()	[code] unlocks the Buy entries whose condition is met (chapter, -2/-3 special); true when something changed. Called when the item box opens and at chapter end
+0x60F5E0	sInfoMan	SetShopBuyItem	void(std::uint32_t bit)	[code] ret 4: cSystemInfo::SetShopBuyItem of the active profile under the lock
+0x60F630	sInfoMan	SetShopBuyNew	void(std::uint32_t bit)	[code] ret 4: cSystemInfo::SetShopBuyNew of the active profile under the lock
+0x60F680	sInfoMan	ClearShopBuyNew	void(std::uint32_t bit)	[code] ret 4: cSystemInfo::ClearShopBuyNew of the active profile under the lock
+0x60F810	sInfoMan	PayMoney	void(std::uint32_t amount)	[code] ret 4: shop payment on the active profile under the lock (cSystemInfo 0xCEEAB0)
+0x8EE260	cSystemInfo	SetShopBuyItem	void(std::uint32_t bit)	[code] ret 4: mShopBuyItem |= bit (bit < 64)
+0x8EE290	cSystemInfo	SetShopBuyNew	void(std::uint32_t bit)	[code] ret 4: mShopBuyNew |= bit (bit < 64)
+0x8EE2C0	cSystemInfo	ClearShopBuyNew	void(std::uint32_t bit)	[code] ret 4: mShopBuyNew &= ~bit (bit < 64)
+0x8EE900	cSystemInfo	GetClearDifficulty	std::int32_t()	[code] lowest, over the 16 chapters, of the best difficulty each was cleared on; -1 = some chapter never cleared (campaign not finished)
+0x8F07A0	cSystemInfo	AddPurchase	std::int32_t(std::uint32_t itemId)	[code] ret 4: puts a bought item in the item box (weapon: its capacity at level 0, else ItemInfo::max); returns how many went in
