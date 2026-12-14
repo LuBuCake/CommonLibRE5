@@ -14,7 +14,7 @@
 
 // HelloRE5: smoke test of MTFE + CommonLibRE5. Logs to <game>\MTFE\Logs\HelloRE5.log:
 //   every loader message, the MtDTI tree at PRE_WINMAIN, sMain at GAME_INIT, and a frame counter.
-// Settings page in Extras > Special Settings > MODS > Hello RE5 (one row of every kind of control), saved in MTFE\Config\HelloRE5.ini.
+// Settings page in Play Game > Special Settings > Mods > Hello RE5 (one row of every kind of control), saved in MTFE\Config\HelloRE5.ini.
 
 #include <RE/RE5.h>
 #include <MTFE/MTFE.h>
@@ -256,7 +256,7 @@ namespace
         }
     }
 
-    // Extras > Special Settings > MODS > Hello RE5: one row of every kind of control.
+    // Play Game > Special Settings > Mods > Hello RE5: one row of every kind of control.
     void BuildMenu()
     {
         using namespace MTFE::Menu;

@@ -12,7 +12,7 @@ Supports Resident Evil 5 (Steam, Gold Edition, version 1.2.0), x86.
 * **Game types**: characters (health, inventory, partner), damage, melee moves and the co-op melee combo, color grading and screen filters, game and save state, items and weapons, input and key codes.
 * **Every function of the game**, by class and name: `RE::ID::<class>::<function>` (address) and `RE::VFUNC::<class>::<function>` (vtable slot), listed in `data/Functions.tsv`.
 * **Fields and properties of the game's classes**: `RE::FIELD::<class>::<field>` and `RE::PROP::<class>::<property>`.
-* **MTFE API**: plugin startup, log, loader messages, main-thread tasks, per-frame callbacks and a settings page in the game's **Extras > Special Settings > MODS** (toggles, lists, numbers, hotkeys, buttons).
+* **MTFE API**: plugin startup, log, loader messages, main-thread tasks, per-frame callbacks and a settings page in the game's **Play Game > Special Settings > Mods** (toggles, lists, numbers, hotkeys, buttons).
 
 ## Requirements
 

@@ -17,7 +17,7 @@
 //              (accessor-only or crashing classes are partial: their real members are null).
 //   live:      each line "<hex address>" in <MTFE>\propdump.txt is a live object, dumped on itself
 //              -> <MTFE>\Logs\properties_live.tsv (complete). Polled every 0.5 s; the file is deleted after.
-//   hotkey:    (Extras > Special Settings > MODS > PropertyDump, F7) every unit of every move line, one object per class not dumped
+//   hotkey:    (Play Game > Special Settings > Mods > PropertyDump, F7) every unit of every move line, one object per class not dumped
 //              yet in this session -> properties_live.tsv.
 // Column "owner": the object the accessors run on (MtProperty::owner). "this" = the dumped object, "+0x.." = a
 // sub-object inside it, "@0x.." = a separate object. A property of a sub-object (uModel::RenderInfo's mTransparency,
