@@ -151,6 +151,58 @@ namespace RE
         ChapterStats& Stats(std::size_t Player) { return Field<ChapterStats>(this, 0x41D8 + 0x18 * Player); }
     };
 
+    // Best result of one Mercenaries stage, per type (0 solo, 1 duo...), stage and character position. [code]
+    // FUN_00CEF230 (by mode: the Mercenaries [3][8][10] at cSystemInfo+0x2580, Reunion [2][8][8] at +0x3BA0), written by
+    // FUN_0071C890 at the end of a match. Position = the slot on the character selection (Mercenaries::GetRoster).
+    struct MercenariesRecord
+    {
+        std::uint8_t played;       // 00 the stage was finished with this character
+        std::uint8_t pad01[3];     // 01
+        std::uint32_t score;       // 04 best score
+        std::uint32_t unk08;       // 08 from cGameSys+0x694 (player block) at that match
+        std::uint32_t unk0C;       // 0C from cGameSys+0x6A0
+        std::uint8_t position;     // 10
+        std::uint8_t partner;      // 11 partner's position (duo)
+        std::uint8_t pad12[2];     // 12
+    };
+    static_assert(sizeof(MercenariesRecord) == 0x14);
+
+    namespace Mercenaries
+    {
+        inline constexpr std::uint32_t kStages = 8;
+        inline constexpr std::uint32_t kTypes = 3, kPositions = 10;               // The Mercenaries
+        inline constexpr std::uint32_t kReunionTypes = 2, kReunionPositions = 8; // Mercenaries Reunion
+        enum Rank : std::uint32_t { kRankSS, kRankS, kRankA, kRankB, kRankC, kRankD };
+
+        // Character of each selection slot: 0x10CB9D8, 18 {character, costume} pairs, the Mercenaries' 10 then the
+        // Reunion's 8 (Reunion position p = entry 10 + p). [code][rt] (FUN_00BF5050 builds the match from it)
+        struct RosterEntry
+        {
+            std::uint16_t character; // CharacterID
+            std::uint16_t costume;
+        };
+        inline constexpr std::uint32_t kRosterSize = 18;
+        inline const RosterEntry* GetRoster() { return REL::Relocation<const RosterEntry*>(REL::Offset{ 0xCCB9D8 }).Get(); }
+
+        // Minimum score of a rank for a record type. [code] FUN_00C43240: table 0x10CBDD0, 6 ints per type
+        // (solo 90000 / 60000 / 40000 / 20000 / 10000 / 0, duo 150000 / 120000 / ...).
+        inline std::uint32_t RankScore(std::uint32_t Type, Rank Rank)
+        {
+            return REL::Relocation<const std::uint32_t*>(REL::Offset{ 0xCCBDD0 }).Get()[Type * 6 + Rank];
+        }
+
+        // Rank of a score (kRankSS best ... kRankD), as the game shows it.
+        inline Rank GetRank(std::uint32_t Type, std::uint32_t Score)
+        {
+            std::uint32_t Value = kRankSS;
+            while (Value < kRankD && Score < RankScore(Type, static_cast<Rank>(Value)))
+            {
+                ++Value;
+            }
+            return static_cast<Rank>(Value);
+        }
+    }
+
     // Options + progress (MT class cSystemInfo, 0x8C74). All fields: [prop] mTmpData.*
     class cSystemInfo : public MtObject
     {
@@ -175,6 +227,24 @@ namespace RE
         std::uint32_t& TotalPlayTime() { return Field<std::uint32_t>(this, 0x180); }
         std::uint32_t& Money() { return Field<std::uint32_t>(this, 0x188); }
         std::uint32_t& Point() { return Field<std::uint32_t>(this, 0x18C); }
+
+        // Best results ([code] FUN_00CEF230; null out of range). Positions: Mercenaries::GetRoster order.
+        MercenariesRecord* GetMercenariesRecord(std::uint32_t Type, std::uint32_t Stage, std::uint32_t Position)
+        {
+            if (Type >= Mercenaries::kTypes || Stage >= Mercenaries::kStages || Position >= Mercenaries::kPositions)
+            {
+                return nullptr;
+            }
+            return &Field<MercenariesRecord>(this, 0x2580 + ((Type * 8 + Stage) * 10 + Position) * 0x14);
+        }
+        MercenariesRecord* GetReunionRecord(std::uint32_t Type, std::uint32_t Stage, std::uint32_t Position)
+        {
+            if (Type >= Mercenaries::kReunionTypes || Stage >= Mercenaries::kStages || Position >= Mercenaries::kReunionPositions)
+            {
+                return nullptr;
+            }
+            return &Field<MercenariesRecord>(this, 0x3BA0 + ((Type * 8 + Stage) * 8 + Position) * 0x14);
+        }
     };
 
     class sInfoMan : public cSystem

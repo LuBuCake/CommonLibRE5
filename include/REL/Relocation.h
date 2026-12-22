@@ -96,14 +96,14 @@ namespace REL
 
         template <class U = ValueType>
         std::add_lvalue_reference_t<std::remove_pointer_t<U>> operator*() const
-            requires std::is_pointer_v<U> && !std::is_function_v<std::remove_pointer_t<U>>
+            requires(std::is_pointer_v<U> && !std::is_function_v<std::remove_pointer_t<U>>)
         {
             return *Get();
         }
 
         template <class U = ValueType>
         U operator->() const
-            requires std::is_pointer_v<U> && !std::is_function_v<std::remove_pointer_t<U>>
+            requires(std::is_pointer_v<U> && !std::is_function_v<std::remove_pointer_t<U>>)
         {
             return Get();
         }
