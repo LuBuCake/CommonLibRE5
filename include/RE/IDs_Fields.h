@@ -4192,6 +4192,7 @@ namespace RE::FIELD
     {
         using namespace cSystem;
         inline constexpr FieldID<void*[2]> ColorCorrectFilters{ 0x74 };  // [code] per viewport: the uColorCorrectFilter that draws the stage's color grading (sLightLinker::ApplyColorCorrect fills it)
+        inline constexpr FieldID<bool> IsEventMode{ 0xE94 };  // [code] a cutscene is playing (MT property mIsEventMode; sEventPlayer sets it at the start 0x7B1A50 and clears it at the end 0x7B21B0): the stage's correctors are off and the cutscene brings its own filters
         inline constexpr FieldID<bool> mEnableAHEff{ 0xA48 };
         inline constexpr FieldID<bool> mEnableCubeMap{ 0x2A };
         inline constexpr FieldID<bool> mEnableEffect{ 0x2B };

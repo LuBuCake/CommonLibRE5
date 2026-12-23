@@ -37,6 +37,7 @@ uEnemy	ActionFlags	std::uint32_t	0x1BB4	[code] per class, rewritten by the actio
 uEnemy	PromptOn	std::uint8_t[4]	0x1D8C	[code] per player: the action-button prompt of the current damage action is registered (uEm10/uEm20/uEm22)
 uEnemy	PromptId	std::int32_t[4]	0x1D90	[code] per player: id of that prompt (0xB, 0x49...)
 sLightLinker	OmakeFilterMode	std::int32_t	0xEE0	[code] screen filter of Bonus Features (MT property mOmakeFilterMode, read and written through accessors in the dump): 0 normal, 1 corrector 10 + TV noise, 2 corrector 11 + TV noise, 3 TV noise only, 5 = the option saved in the profile (cSystemInfo::Filter)
+sLightLinker	IsEventMode	bool	0xE94	[code] a cutscene is playing (MT property mIsEventMode; sEventPlayer sets it at the start 0x7B1A50 and clears it at the end 0x7B21B0): the stage's correctors are off and the cutscene brings its own filters
 sLightLinker	ColorCorrectFilters	void*[2]	0x74	[code] per viewport: the uColorCorrectFilter that draws the stage's color grading (sLightLinker::ApplyColorCorrect fills it)
 sLightLinker	TVNoiseFilters	void*[2]	0x7C	[code] per viewport: the uTVNoiseFilter (flag 0x800 at +0x4 = on, set by the screen filters 1..3)
 uColorCorrectFilter	ForceToneCurve	bool	0x20	[code] draws the tone curve pass even when the curves are identity (set by the screen filters 1/2)

@@ -25,10 +25,16 @@
 // Screen filters: sLightLinker::OmakeFilterMode (+0xEE0) = the option, 5 = take it from the profile (cSystemInfo::
 //   Filter). 1/2 switch on corrector 10/11 (the filter's look) and reset the tone curves; 1..3 turn on the TV noise.
 //   They stack on the stage's correctors 0..3; with the filter 0 only the stage's grading is drawn.
+// Cutscenes (2026-12-23, [code] + the game's event\*.arc): sLightLinker::set_mIsEventMode turns the stage's correctors
+//   0..3 off, and the cutscene's scheduler (ev_scene.sdl / ev_base.sdl) creates its own uColorCorrectFilter with the
+//   scene's grading, always 3 or more correctors. Three scenes add a second filter with one corrector: an effect that
+//   blinks over the picture, not grading.
 
 #include "RE/Game/GameInfo.h"
 #include "RE/IDs_VTABLE.h"
 #include "RE/Offsets.h"
+
+#include <algorithm>
 
 namespace RE::ColorFilter
 {
@@ -102,8 +108,27 @@ namespace RE::ColorFilter
         return false;
     }
 
+    // A cutscene is playing (sEventPlayer sets the flag at its start and clears it at its end).
+    inline bool IsEventMode()
+    {
+        auto* LightLinker = GetLightLinker();
+        return LightLinker && Field<bool>(LightLinker, FIELD::sLightLinker::IsEventMode.Offset);
+    }
+
     // Fields of a uColorCorrectFilter.
     inline Corrector* Correctors(void* Filter) { return &Field<Corrector>(Filter, FIELD::uColorCorrectFilter::mCorrector.Offset); }
+
+    // The uColorCorrectFilter a cutscene brings for its own grading (one enabled corrector = an effect, not grading).
+    inline bool IsCutsceneColorCorrect(void* Filter)
+    {
+        if (!Filter || !IsEventMode() || IsStageColorCorrect(Filter))
+        {
+            return false;
+        }
+        const Corrector* First = Correctors(Filter);
+        return std::count_if(First, First + kCorrectors, [](const Corrector& Item) { return Item.enable; }) >= 2;
+    }
+
     inline float* ColorMatrix(void* Filter) { return Field<float[16]>(Filter, FIELD::uColorCorrectFilter::ColorMatrix.Offset); }
     inline float* ToneCurve(void* Filter, std::size_t Channel) // 0 R, 1 G, 2 B
     {
